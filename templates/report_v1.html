@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청약·분양 수요 리포트 2026.12</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f7f9;
+    --surface-1: #ffffff;
+    --border: #e4e6ea;
+    --grid: #eceef1;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --text-tertiary: #8a8f98;
+    --accent: #257de0;
+    --accent-soft: #e8f1fc;
+    --badge-bg: #eef0f3;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+    --series-4: #f2a600; --series-5: #ee7fac; --series-6: #008a17;
+    --muted-mark: #c3c8d0;
+    --down: #dc3c3d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #111214;
+      --surface-1: #191919;
+      --border: #2c2e33;
+      --grid: #26282c;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --text-tertiary: #7d8189;
+      --accent: #338ced;
+      --accent-soft: #16263a;
+      --badge-bg: #26282c;
+      --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+      --series-4: #d28e05; --series-5: #e24d8b; --series-6: #0aac23;
+      --muted-mark: #4a4e55;
+      --down: #eb6263;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text-primary);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; word-break: keep-all;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 64px; }
+  nav.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  nav.toc .wrap { display: flex; gap: 18px; padding: 10px 20px; overflow-x: auto; white-space: nowrap; font-size: 13px; }
+  nav.toc a { color: var(--text-secondary); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  section { margin-top: 40px; }
+  h2 { font-size: 22px; letter-spacing: -0.02em; margin: 0 0 4px; }
+  h2 .num { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+  .lede { color: var(--text-secondary); margin: 0 0 18px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  sup.fn a { color: var(--accent); text-decoration: none; font-size: 11px; }
+
+  /* cover */
+  .cover { margin-top: 28px; padding: 40px 36px; border-radius: 18px; background: var(--surface-1); border: 1px solid var(--border); }
+  .cover .eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 0.02em; }
+  .cover h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.25; letter-spacing: -0.03em; margin: 8px 0 18px; }
+  .cover .verdict { font-size: clamp(16px, 2vw, 19px); font-weight: 600; padding: 14px 18px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; margin: 0 0 22px; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 28px; font-size: 14px; }
+  .meta dt { color: var(--text-tertiary); font-size: 12px; font-weight: 600; }
+  .meta dd { margin: 2px 0 0; }
+
+  /* KPI */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi .label { font-size: 13px; color: var(--text-secondary); font-weight: 600; }
+  .kpi .value { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi .value small { font-size: 16px; font-weight: 600; color: var(--text-secondary); margin-left: 4px; }
+  .kpi .sub { font-size: 13px; color: var(--text-secondary); }
+  .kpi .down { color: var(--down); font-weight: 600; }
+
+  /* charts */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid .full { grid-column: 1 / -1; }
+  .grid > *, .pair > *, .kpis > *, .steps > *, .trend-rows > * { min-width: 0; }
+  .chart-card h3 { font-size: 16px; margin: 0; letter-spacing: -0.01em; }
+  .chart-card .desc { font-size: 13px; color: var(--text-secondary); margin: 2px 0 12px; }
+  .chart-box { position: relative; height: 300px; }
+  .chart-box.tall { height: 360px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pair .sub-title { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+  details.tbl { margin-top: 12px; font-size: 13px; }
+  details.tbl summary { cursor: pointer; color: var(--text-secondary); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: topConcern; }
+  th { color: var(--text-secondary); font-weight: 600; }
+  td.n, th.n { text-align: right; }
+  .note { font-size: 12px; color: var(--text-tertiary); margin-top: 8px; }
+
+  /* insights */
+  .insights { display: grid; gap: 14px; }
+  .insight { display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
+  .insight .idx { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .insight h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -0.01em; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .badge { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--badge-bg); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .badge b { color: var(--accent); }
+  .insight p { margin: 0 0 6px; }
+  .tag-h { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--text-tertiary); color: var(--text-secondary); margin-right: 4px; }
+  .src { font-size: 12px; color: var(--text-tertiary); }
+
+  /* trends analysis */
+  .trend-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .trend-rows .kw { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .trend-rows .big { font-size: 26px; font-weight: 700; color: var(--down); font-variant-numeric: tabular-nums; }
+  ul.clean { margin: 0; padding-left: 18px; }
+  ul.clean li { margin: 4px 0; }
+
+  /* next steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .steps h3 { font-size: 15px; margin: 0 0 8px; }
+  .steps .when { font-size: 12px; font-weight: 700; color: var(--accent); }
+
+  /* card news placeholder */
+  .cardnews { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .cardnews > * { min-width: 0; }
+  .card-img { display: block; text-decoration: none; color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+  .card-img img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); background: var(--badge-bg); transition: transform .2s ease, box-shadow .2s ease; }
+  .card-img:hover img { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.12); }
+  .card-img span { display: block; margin-top: 8px; text-align: center; }
+
+  footer { margin-top: 48px; font-size: 12px; color: var(--text-tertiary); }
+  footer ol { padding-left: 18px; }
+  footer li { margin: 3px 0; }
+
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid, .pair, .steps, .trend-rows { grid-template-columns: 1fr; }
+    .cardnews { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .cover { padding: 26px 20px; }
+    .kpi .value { font-size: 26px; }
+    .chart-box { height: 260px; }
+  }
+  @media print { nav.toc { display: none; } .card, .cover { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<nav class="toc"><div class="wrap">
+  <a href="#cover">표지</a><a href="#kpi">KPI</a><a href="#charts">차트</a><a href="#trend">트렌드 분석</a><a href="#insights">인사이트</a><a href="#next">마케팅 기회 · 다음 할 일</a><a href="#cardnews">카드뉴스</a><a href="#sources">출처</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- 1 표지 -->
+<header class="cover" id="cover">
+  <div class="eyebrow">청약 · 분양 수요 리포트 · 2026년 12월</div>
+  <h1>내 집 마련 수요자는<br>지금 무엇을 고민하는가</h1>
+  <p class="verdict" id="verdict"></p>
+  <dl class="meta">
+    <div><dt>수집일</dt><dd id="m-collected"></dd></div>
+    <div><dt>분석 기간</dt><dd id="m-period"></dd></div>
+    <div><dt>데이터 출처</dt><dd>인스타그램 해시태그 · 스레드 검색 (Apify)<sup class="fn"><a href="#fn1">1</a></sup> · 구글 · 네이버 검색 (SerpAPI)<sup class="fn"><a href="#fn2">2</a></sup> · 구글 트렌드<sup class="fn"><a href="#fn3">3</a></sup></dd></div>
+    <div><dt>분석 규모</dt><dd id="m-scale"></dd></div>
+  </dl>
+</header>
+
+<!-- 2 KPI -->
+<section id="kpi">
+  <h2><span class="num">01</span>핵심 지표</h2>
+  <p class="lede">소셜 · 검색 · 트렌드를 합쳐 본 네 가지 숫자</p>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<!-- 3 차트 -->
+<section id="charts">
+  <h2><span class="num">02</span>데이터로 본 수요</h2>
+  <p class="lede">차트에 마우스를 올리면 값이 보이고, 각 차트 아래 '표로 보기'에서 숫자를 확인할 수 있습니다.</p>
+  <div class="grid">
+    <div class="card chart-card full">
+      <h3>① 청약 · 전세 · 월세 관심도 12개월 추이</h3>
+      <p class="desc">구글 트렌드 주간 상대 지수(기간 최고점 = 100) · 대한민국 · 진행 중인 마지막 주 제외<sup class="fn"><a href="#fn3">3</a></sup></p>
+      <div class="chart-box tall"><canvas id="c-trend" aria-label="관심도 추이 선 차트" role="img"></canvas></div>
+      <details class="tbl"><summary>표로 보기 (월평균)</summary><div id="t-trend"></div></details>
+    </div>
+
+    <div class="card chart-card">
+      <h3>② 채널별 게시물 수 · 반응</h3>
+      <p class="desc">왼쪽: 수집 · 노출 건수 / 오른쪽: 게시물 1건당 반응 중앙값 (소셜만)<sup class="fn"><a href="#fn1">1</a>,<a href="#fn2">2</a></sup></p>
+      <div class="pair">
+        <div><div class="sub-title">게시물 수</div><div class="chart-box tall"><canvas id="c-ch-posts" role="img" aria-label="채널별 게시물 수"></canvas></div></div>
+        <div><div class="sub-title">반응 중앙값</div><div class="chart-box tall"><canvas id="c-ch-react" role="img" aria-label="채널별 반응 중앙값"></canvas></div></div>
+      </div>
+      <p class="note">검색 결과에는 좋아요 · 댓글 수가 없어 반응은 소셜만 표시합니다. 스레드는 2건이라 참고용입니다.</p>
+      <details class="tbl"><summary>표로 보기</summary><div id="t-ch"></div></details>
+    </div>
+
+    <div class="card chart-card">
+      <h3>③ 해시태그 Top 10</h3>
+      <p class="desc">소셜 게시물 98건 중 해당 해시태그가 달린 게시물 수<sup class="fn"><a href="#fn1">1</a></sup></p>
+      <div class="chart-box tall"><canvas id="c-tags" role="img" aria-label="해시태그 Top 10"></canvas></div>
+      <details class="tbl"><summary>표로 보기</summary><div id="t-tags"></div></details>
+    </div>
+
+    <div class="card chart-card">
+      <h3>④ 수요자 고민 유형 비중</h3>
+      <p class="desc">글 164건(소셜 98 · 검색 66)을 단어 규칙으로 1개 유형에 분류<sup class="fn"><a href="#fn4">4</a></sup></p>
+      <div class="chart-box tall"><canvas id="c-concern" role="img" aria-label="고민 유형 도넛 차트"></canvas></div>
+      <details class="tbl"><summary>표로 보기</summary><div id="t-concern"></div></details>
+    </div>
+
+    <div class="card chart-card">
+      <h3>⑤ 요일 · 시간대별 반응</h3>
+      <p class="desc">좋아요 + 댓글의 중앙값 · 한국 시간 · 좋아요가 보이는 소셜 88건<sup class="fn"><a href="#fn1">1</a></sup></p>
+      <div class="pair">
+        <div><div class="sub-title">요일</div><div class="chart-box"><canvas id="c-day" role="img" aria-label="요일별 반응"></canvas></div></div>
+        <div><div class="sub-title">시간대</div><div class="chart-box"><canvas id="c-slot" role="img" aria-label="시간대별 반응"></canvas></div></div>
+      </div>
+      <p class="note">옅은 막대 = 게시물 10건 미만(참고용). 인기 게시물 표본이라 시간대가 반응의 원인인지는 알 수 없습니다.</p>
+      <details class="tbl"><summary>표로 보기</summary><div id="t-time"></div></details>
+    </div>
+
+    <div class="card chart-card">
+      <h3>⑥ 검색 상위 결과의 출처 유형</h3>
+      <p class="desc">검색 1페이지 노출 항목 중 비중(%) · 구글 15건 · 네이버 65건<sup class="fn"><a href="#fn2">2</a></sup></p>
+      <div class="chart-box"><canvas id="c-source" role="img" aria-label="출처 유형 비중"></canvas></div>
+      <details class="tbl"><summary>표로 보기</summary><div id="t-source"></div></details>
+    </div>
+
+    <div class="card chart-card">
+      <h3>⑦ 무엇이 댓글을 부르나: 형식 · 댓글 요청</h3>
+      <p class="desc">인스타그램 게시물 1건당 댓글 중앙값<sup class="fn"><a href="#fn1">1</a>,<a href="#fn4">4</a></sup></p>
+      <div class="chart-box"><canvas id="c-comment" role="img" aria-label="형식과 댓글 요청 여부별 댓글 중앙값"></canvas></div>
+      <details class="tbl"><summary>표로 보기</summary><div id="t-comment"></div></details>
+    </div>
+
+    <div class="card chart-card full">
+      <h3>반응 상위 게시물 5개</h3>
+      <p class="desc">좋아요 순 · 계정명 없이 한 줄 요약<sup class="fn"><a href="#fn1">1</a></sup></p>
+      <div style="overflow-x:auto"><table id="t-top"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 트렌드 분석 -->
+<section id="trend">
+  <h2><span class="num">03</span>트렌드 분석</h2>
+  <p class="lede">최근 13주(완료된 주) 평균을 직전 13주와 비교했습니다. 진행 중인 2026년 12월 20일~26일 주는 뺐습니다.<sup class="fn"><a href="#fn3">3</a></sup></p>
+  <div class="trend-rows" id="trend-rows"></div>
+  <div class="card" style="margin-top:14px">
+    <ul class="clean">
+      <li>세 키워드 모두 <b>1월이 연중 최고</b>입니다. 청약 월평균은 80.5로 최고였고(최고 주는 1월 18일~24일, 95), 하반기 내내 내려왔습니다.</li>
+      <li>최근 3개월에 가장 많이 빠진 건 <b>전세(-26.4%)</b>입니다. 11월 월평균은 전세 36.0으로, 청약 48.6보다 12.6포인트 낮았습니다.</li>
+      <li>지금 12월은 관심도 저점입니다. 1월 성수기 전에 관심 고객을 모아 둘 시기입니다. <span class="tag-h">가설</span>계절성은 12개월 데이터만으로 본 것이라 해마다 반복되는지는 확인이 필요합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 인사이트 -->
+<section id="insights">
+  <h2><span class="num">04</span>인사이트 5가지</h2>
+  <p class="lede">"가상 분양 단지 마케팅에서 무엇을 해야 하나" · 배지는 근거 숫자, <span class="tag-h">가설</span>은 추측입니다.</p>
+  <div class="insights" id="insight-list"></div>
+</section>
+
+<!-- 6 마케팅 기회 · 다음 할 일 -->
+<section id="next">
+  <h2><span class="num">05</span>분양 마케팅 기회 · 다음 할 일</h2>
+  <p class="lede">인사이트를 실행 순서로 다시 정리했습니다.</p>
+  <div class="steps">
+    <div class="card">
+      <div class="when">지금 · 12월</div>
+      <h3>관심 고객 명단 쌓기</h3>
+      <ul class="clean">
+        <li>특공 유형별 소득 · 자산 기준표와 자가 진단 랜딩 만들기</li>
+        <li>인스타그램 "댓글에 단지명 → 진단표 DM" 릴스 운영</li>
+        <li>DM 자동 발송 도구를 미리 점검하기</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="when">공고 전 · 1월 초</div>
+      <h3>검색 노출 자리 잡기</h3>
+      <ul class="clean">
+        <li>분양 플랫폼 청약 캘린더에 단지 정보 등록</li>
+        <li>네이버 광고를 "지역 + 신혼부부 특별공급" 같은 조합 키워드로 설정</li>
+        <li>블로그 · 협업 글에 공고문 · 청약홈 출처 달기</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="when">관심 정점 · 1월</div>
+      <h3>모은 명단에 집중 발송</h3>
+      <ul class="clean">
+        <li>공고 · 견본주택 오픈 소식을 명단과 광고에 집중</li>
+        <li>평일 오후 게시 vs 저녁 게시 A/B 테스트</li>
+        <li>DM → 방문 예약 전환율 측정</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="font-size:15px;margin:0 0 8px">데이터 보강 다음 단계</h3>
+    <ul class="clean">
+      <li>스레드는 2건뿐이라 키워드를 늘리고 <code>search_filter: recent</code>로 다시 수집하기</li>
+      <li>네이버 검색광고 클릭 단가를 확인해서 ④의 <span class="tag-h">가설</span> 검증하기</li>
+      <li>구글 트렌드 5년치로 1월 계절성이 반복되는지 확인하기</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 카드뉴스 자리 -->
+<section id="cardnews">
+  <h2><span class="num">06</span>카드뉴스</h2>
+  <p class="lede">인사이트 ①·②·③·⑤를 한 장씩 담았습니다. 이미지를 누르면 원본(1024×1536)이 열립니다.<sup class="fn"><a href="#fn5">5</a></sup></p>
+  <div class="cardnews">
+    <a class="card-img" href="assets/cards/card-1.png" target="_blank" rel="noopener"><img src="assets/cards/card-1.png" loading="lazy" width="1024" height="1536" alt="카드 1: 내 소득으로 될까? 43.3%, 고민 1위는 청약 자격. 출처 인스타그램·검색 글 164건 분석. 신혼부부가 계산기와 청약 통장을 들고, 아파트 모형 위로 열쇠가 떠오르는 장면"><span>① 자격·소득 기준</span></a>
+    <a class="card-img" href="assets/cards/card-2.png" target="_blank" rel="noopener"><img src="assets/cards/card-2.png" loading="lazy" width="1024" height="1536" alt="카드 2: 댓글이 DM이 된다. 20배, 댓글 요청 게시물의 댓글 수. 출처 인스타그램 게시물 96건. 사회초년생의 스마트폰에서 말풍선이 쏟아져 종이비행기로 바뀌는 장면"><span>② 댓글 → DM</span></a>
+    <a class="card-img" href="assets/cards/card-3.png" target="_blank" rel="noopener"><img src="assets/cards/card-3.png" loading="lazy" width="1024" height="1536" alt="카드 3: 짧은 영상이 이긴다. 3.8배, 릴스 좋아요, 사진 여러 장 대비. 출처 인스타그램 게시물 96건. 스마트폰 영상 화면에서 가족과 하트가 튀어나오는 장면"><span>③ 영상(릴스)</span></a>
+    <a class="card-img" href="assets/cards/card-4.png" target="_blank" rel="noopener"><img src="assets/cards/card-4.png" loading="lazy" width="1024" height="1536" alt="카드 4: 지금 모으고 1월에. -19.9%, 최근 3개월 청약 관심도. 출처 구글 트렌드 51주. 달력이 12월에서 1월로 넘어가고 가족이 열쇠를 향해 손을 뻗는 장면"><span>⑤ 12월 저점 → 1월</span></a>
+  </div>
+</section>
+
+<footer id="sources">
+  <b>출처 · 주석</b>
+  <ol>
+    <li id="fn1">Apify 수집, 2026-12-21. 인스타그램 <code>apify/instagram-hashtag-scraper</code>(#청약 · #내집마련 · #부동산스터디 · #신혼부부청약, 해시태그별 인기 게시물 25건, 중복 4건 제거) / 스레드 <code>futurizerush/meta-threads-scraper</code>("청약 당첨", "전세 매매 고민", 한국어 2건). 파일: data/instagram.json, data/threads.json. 계정명 · 프로필 사진 · 이메일 · 전화 필드는 제거했습니다.</li>
+    <li id="fn2">SerpAPI 수집, 2026-12-21. 구글(한국 · 한국어) "아파트 청약 일정", "분양 모델하우스" / 네이버 "신혼부부 특별공급", "아파트 분양 정보", 각 1페이지. 파일: data/google_*.json, data/naver_*.json.</li>
+    <li id="fn3">구글 트렌드(SerpAPI), 대한민국 · 지난 12개월 · "청약, 전세, 월세" 비교. 값은 세 키워드 안에서의 상대 지수입니다. 파일: data/google_trends_청약_전세_월세.json.</li>
+    <li id="fn4">고민 유형 · 출처 유형 · 댓글 요청형은 단어 규칙으로 분류했고, 일부 오분류가 있습니다. 규칙: analyze.mjs, 계산 결과: research/metrics.json, 해설: research/analysis.md.</li>
+    <li id="fn5">카드뉴스: OpenAI 이미지 API(gpt-image-2.6-flare, 1024×1536, 품질 medium)로 생성한 가상 장면이며, 실존 인물·단지·브랜드는 없습니다. 글자도 이미지 모델이 직접 그렸습니다. 숫자는 위 1·3번 출처에서 계산했고, ②·③ 카드의 배율은 해시태그 인기 게시물 기준입니다(가설). 프롬프트: prompts/cards.md.</li>
+  </ol>
+  <p id="gen-at"></p>
+</footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+// ---------- helpers ----------
+const $ = (id) => document.getElementById(id);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt = (n, d = 0) => n == null ? "—" : Number(n).toLocaleString("ko-KR", { maximumFractionDigits: d, minimumFractionDigits: d });
+const fmt1 = (n) => n == null ? "—" : Number(n).toLocaleString("ko-KR", { maximumFractionDigits: 1 });
+function table(el, head, rows, numCols = []) {
+  el.innerHTML = `<table><thead><tr>${head.map((h, i) => `<th class="${numCols.includes(i) ? "n" : ""}">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${numCols.includes(i) ? "n" : ""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+const D = DATA;
+const kw = D.trends.by_keyword;
+const kwByName = Object.fromEntries(kw.map((k) => [k.keyword, k]));
+const concern = [...D.concerns.share].sort((a, b) => b.docs - a.docs);
+const topConcern = concern[0];
+const leastDrop = [...kw].sort((a, b) => b.change_3m_avg_pct - a.change_3m_avg_pct)[0];
+const rising = kw.filter((k) => k.change_3m_avg_pct > 0).sort((a, b) => b.change_3m_avg_pct - a.change_3m_avg_pct);
+const so = D.social_overall;
+const searchItems = D.inputs.serp_items;
+const kDate = (iso) => iso ? iso.slice(0, 10).replace(/-/g, ".") : "—";
+
+// ---------- cover ----------
+$("verdict").textContent = `수요자의 1순위 고민은 '${topConcern.type}'(${fmt1(topConcern.share_pct)}%)입니다. 관심도가 낮은 12월에 자격 진단 콘텐츠와 댓글 → DM 방식으로 관심 고객을 모아, 관심이 정점에 오르는 1월에 집중해야 합니다.`;
+$("m-collected").textContent = "2026년 12월 21일";
+$("m-period").innerHTML = `트렌드 ${D.trends.range} (완료된 51주)<br>소셜 게시일 ${kDate(so.first_post)} ~ ${kDate(so.last_post)} (2026년 게시물이 대부분)`;
+$("m-scale").textContent = `소셜 ${so.posts}건 · 검색 글 ${D.inputs.text_docs - so.posts}건 · 검색 결과 ${searchItems}건 · 트렌드 51주`;
+$("gen-at").textContent = `지표 생성: ${D.generated_at.replace("T", " ").slice(0, 16)} UTC`;
+
+// ---------- KPI ----------
+const kpis = [
+  { label: "수집 건수", value: fmt(so.posts + searchItems), unit: "건", sub: `소셜 ${so.posts} · 검색 결과 ${searchItems} (+ 트렌드 51주)` },
+  { label: "게시물당 평균 반응", value: fmt(so.avg_reactions), unit: "", sub: `좋아요+댓글 · 중앙값 ${fmt(so.median_reactions)} (소셜 ${so.posts_with_likes}건)` },
+  rising.length
+    ? { label: "상승 키워드", value: rising[0].keyword, unit: "", sub: `최근 3개월 +${fmt1(rising[0].change_3m_avg_pct)}%` }
+    : { label: "상승 키워드", value: "없음", unit: "", sub: `<span class="down">3개 모두 하락</span> · 가장 덜 빠진 '${leastDrop.keyword}' ${fmt1(leastDrop.change_3m_avg_pct)}%` },
+  { label: "고민 1위", value: topConcern.type, unit: "", sub: `${fmt1(topConcern.share_pct)}% (${topConcern.docs}/${D.inputs.text_docs}건)` },
+];
+$("kpis").innerHTML = kpis.map((k) => `<div class="card kpi"><div class="label">${k.label}</div><div class="value" style="${k.value.length > 5 ? "font-size:24px" : ""}">${k.value}${k.unit ? `<small>${k.unit}</small>` : ""}</div><div class="sub">${k.sub}</div></div>`).join("");
+
+// ---------- trend rows ----------
+const SERIES = { "청약": "--series-1", "전세": "--series-2", "월세": "--series-3" };
+$("trend-rows").innerHTML = kw.map((k) => `<div class="card"><div class="kw"><span class="swatch" style="background:var(${SERIES[k.keyword]})"></span>${k.keyword}</div>
+  <div class="big">${fmt1(k.change_3m_avg_pct)}%</div>
+  <div class="src">최근 13주 평균 ${fmt1(k.last_13w_avg)} ← 직전 ${fmt1(k.prev_13w_avg)}</div>
+  <div class="src">12개월 평균 ${fmt1(k.avg_12m)} · 최고 ${k.peak.value} (${k.peak.week})</div></div>`).join("");
+
+// ---------- insights ----------
+const ig = D.channels.find((c) => c.channel === "인스타그램");
+const cb = D.comment_bait, fm = D.instagram_formats;
+const st = (eng) => Object.fromEntries(D.source_types[eng].types.map((t) => [t.type, t]));
+const byFile = (f) => Object.fromEntries(D.source_types_by_file[f].types.map((t) => [t.type, t]));
+const pairs = Object.fromEntries(D.keywords.pairs_top10.map((p) => [p.pair, p.docs]));
+const g = D.concerns.by_group_share_pct;
+const slot = Object.fromEntries(D.time.by_timeslot.map((s) => [s.slot, s]));
+const day = Object.fromEntries(D.time.by_weekday.map((s) => [s.weekday, s]));
+const nApt = byFile("data/naver_아파트_분양_정보.json"), nNew = byFile("data/naver_신혼부부_특별공급.json"), gSch = byFile("data/google_아파트_청약_일정.json");
+const monthly = Object.fromEntries(D.trends.monthly_avg.map((m) => [m.month, m]));
+const INSIGHTS = [
+  {
+    t: "핵심 메시지는 \"우리 단지, 내 소득·자산으로 되나?\"에 대한 답",
+    b: [`고민 1위 자격·가점 <b>${fmt1(topConcern.share_pct)}%</b>`, `소셜 <b>${fmt1(g["소셜"]["청약 자격·가점"])}%</b> · 검색 <b>${fmt1(g["검색"]["청약 자격·가점"])}%</b>`, `기준+소득 <b>${pairs["기준 + 소득"]}건</b>`, `소득+자산 <b>${pairs["소득 + 자산"]}건</b>`],
+    p: "반응 상위 1·2위가 \"소득·자산 조건 없는 일반공급\"과 \"혼인신고 시기와 특공·대출 자격\" 안내입니다. 단지 공고 기준의 특공 소득·자산 기준표와 자가 진단(무주택·소득·자산 입력 → 가능한 공급 유형)을 첫 콘텐츠로 만듭니다.",
+    h: "",
+    s: "research/metrics.json ← data/instagram.json, data/naver_신혼부부_특별공급.json, data/google_아파트_청약_일정.json",
+  },
+  {
+    t: "인스타그램은 \"댓글 키워드 → 자격 진단표 DM\"으로 관심 고객 확보",
+    b: [`댓글 요청형 댓글 중앙값 <b>${fmt(cb.bait.median_comments)}</b> vs <b>${fmt(cb.others.median_comments)}</b>`, `좋아요당 댓글 <b>${fmt(cb.bait.comments_per_like_median, 2)}</b> vs <b>${fmt(cb.others.comments_per_like_median, 2)}</b>`, `내집마련+댓글 <b>${pairs["내집마련 + 댓글"]}건</b>`],
+    p: `댓글 요청형 게시물(${cb.bait.posts}건)은 나머지보다 댓글이 약 ${Math.round(cb.bait.median_comments / cb.others.median_comments)}배 많습니다. 좋아요 1위 게시물도 이 형식이고 댓글이 ${fmt(D.top_posts[0].comments)}개입니다. "댓글에 '단지명' → 특공 소득 기준표 DM"으로 운영하고, DM을 받은 사람을 관심 고객으로 등록합니다.`,
+    h: "댓글 수는 요청 때문에 부풀었을 수 있습니다. 관심 고객 등록·방문 예약 전환은 따로 재야 하고, DM 자동 발송이 끊기면 역효과가 날 수 있습니다.",
+    s: "research/metrics.json ← data/instagram.json",
+  },
+  {
+    t: "영상(릴스) 중심, 평일 오후에 게시",
+    b: [`영상 좋아요 중앙값 <b>${fmt(fm.Video.median_likes)}</b> vs 캐러셀 <b>${fmt(fm.Sidecar.median_likes)}</b>`, `오후 12–18시 반응 중앙값 <b>${fmt1(slot["오후 12-18시"].median_reactions)}</b>`, `저녁 <b>${fmt1(slot["저녁 18-24시"].median_reactions)}</b> (게시 ${slot["저녁 18-24시"].posts}건)`],
+    p: `영상의 좋아요 중앙값은 캐러셀의 ${fmt1(fm.Video.median_likes / fm.Sidecar.median_likes)}배입니다. 게시물이 10건 이상인 칸 중에서는 오후와 목요일(중앙값 ${fmt1(day["목"].median_reactions)})이 가장 높습니다. 자격 진단·혼인신고 시기 같은 정보를 30초 안팎 릴스로 만들어 평일 오후에 올립니다.`,
+    h: "해시태그 인기 게시물만 모은 표본이라 형식·시간대가 원인이라고 단정할 수 없습니다. A/B 테스트로 확인해야 합니다.",
+    s: "research/metrics.json ← data/instagram.json",
+  },
+  {
+    t: "검색은 채널별로: 구글은 플랫폼 등록, 네이버는 공공 근거와 좁은 키워드",
+    b: [`구글 분양 플랫폼 <b>${fmt1(st("구글")["분양 플랫폼"].share_pct)}%</b>`, `구글 '청약 일정' 플랫폼 <b>${fmt1(gSch["분양 플랫폼"].share_pct)}%</b>`, `네이버 '분양 정보' 광고 <b>${fmt1(nApt["광고"].share_pct)}%</b>`, `네이버 '신혼 특공' 공공 <b>${fmt1(nNew["공공"].share_pct)}%</b>`],
+    p: "분양 플랫폼(호갱노노·분양알리미·당근부동산 등) 청약 캘린더에 단지를 등록합니다. 네이버 광고는 \"지역 + 신혼부부 특별공급\" 같은 조합 키워드에 두고, 블로그의 자격 기준에는 공고문·청약홈 원문을 출처로 답니다.",
+    h: `광고가 몰린 넓은 키워드는 클릭 단가가 높을 것입니다(한 단지가 네이버 광고의 ${fmt1(D.ads.by_advertiser[0].share_pct)}%). 클릭 단가는 수집하지 않았습니다.`,
+    s: "research/metrics.json ← data/google_아파트_청약_일정.json, data/naver_아파트_분양_정보.json, data/naver_신혼부부_특별공급.json",
+  },
+  {
+    t: "12월은 관심도 저점: 지금 관심 고객을 모으고 1월에 집중",
+    b: [`청약 1월 평균 <b>${fmt1(monthly["2026-01"]["청약"])}</b>`, `청약 3개월 <b>${fmt1(kwByName["청약"].change_3m_avg_pct)}%</b>`, `전세 <b>${fmt1(kwByName["전세"].change_3m_avg_pct)}%</b>`, `월세 <b>${fmt1(kwByName["월세"].change_3m_avg_pct)}%</b>`],
+    p: "12월에는 자가 진단과 DM 방식으로 관심 고객 명단을 쌓고, 1월에 공고·견본주택 오픈 소식을 명단과 광고에 집중합니다. 진행 중인 12월 20일~26일 주는 계산에서 뺐습니다.",
+    h: "1월 성수기 판단은 12개월 데이터 하나로 본 것입니다. #결혼준비·#신혼집(각 5건)과 스레드 당첨 후기 2건을 보면 결혼 준비 커뮤니티와 당첨 후기형 콘텐츠가 신혼부부에게 닿는 경로일 수 있지만, 근거는 약합니다.",
+    s: "research/metrics.json ← data/google_trends_청약_전세_월세.json",
+  },
+];
+$("insight-list").innerHTML = INSIGHTS.map((x, i) => `<article class="card insight"><div class="idx">${i + 1}</div><div>
+  <h3>${x.t}</h3><div class="badges">${x.b.map((b) => `<span class="badge">${b}</span>`).join("")}</div>
+  <p>${x.p}</p>${x.h ? `<p><span class="tag-h">가설</span>${x.h}</p>` : ""}<div class="src">[자료: ${x.s}]</div></div></article>`).join("");
+
+// ---------- top posts table ----------
+const SUMMARY = [
+  "용산 한강뷰 청년주택 일반공급 507세대(소득·자산 조건 없음) 신청 안내. 댓글을 남기면 보증금·월세 표 제공",
+  "혼인신고 시기에 따라 신혼부부 정책대출·특공 자격이 달라진다는 체크리스트",
+  "서울 한강뷰 9억 이하 아파트 단지 목록(2024년 4월 게시)",
+  "아파트 대신 소액 토지 투자·경매 입문 후기(2024년 7월 게시)",
+  "\"청약 포기?\" 1층 당첨 고민, 1층 장점을 묻는 글",
+];
+table($("t-top"), ["순위", "채널", "한 줄 요약", "좋아요", "댓글", "고민 유형"],
+  D.top_posts.map((p, i) => [i + 1, p.channel, SUMMARY[i] || p.text_head, fmt(p.likes), fmt(p.comments), p.concern]), [0, 3, 4]);
+
+// ---------- charts ----------
+const charts = [];
+const mkChart = (el, cfg) => (window.Chart ? new Chart(el, cfg) : null);
+function baseOpts(extra = {}) {
+  const text2 = css("--text-secondary"), grid = css("--grid");
+  return Object.assign({
+    responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
+    plugins: {
+      legend: { labels: { color: css("--text-primary"), usePointStyle: true, pointStyle: "rectRounded", boxWidth: 10, boxHeight: 10, font: { family: "Pretendard Variable", size: 12 } } },
+      tooltip: { backgroundColor: css("--surface-1"), titleColor: css("--text-primary"), bodyColor: css("--text-primary"), borderColor: css("--border"), borderWidth: 1, padding: 10, cornerRadius: 8, titleFont: { family: "Pretendard Variable", weight: "700" }, bodyFont: { family: "Pretendard Variable" } },
+    },
+    scales: {
+      x: { grid: { display: false }, border: { color: grid }, ticks: { color: text2, font: { family: "Pretendard Variable", size: 11 } } },
+      y: { grid: { color: grid }, border: { display: false }, ticks: { color: text2, font: { family: "Pretendard Variable", size: 11 } } },
+    },
+  }, extra);
+}
+const bar = { borderRadius: 4, borderSkipped: "start", maxBarThickness: 28, categoryPercentage: 0.8, barPercentage: 0.9 };
+
+function render() {
+  charts.splice(0).forEach((c) => c && c.destroy());
+  const S = (n) => css(`--series-${n}`), surface = css("--surface-1"), muted = css("--muted-mark");
+
+  // ① trend
+  const weeks = D.trends.weekly;
+  const shortWeek = (w) => w.week.replace(/^(\d{4})년 /, (m, y) => y.slice(2) + ".").replace(/월 /, ".").replace(/일~.*$/, "");
+  charts.push(mkChart($("c-trend"), {
+    type: "line",
+    data: { labels: weeks.map(shortWeek), datasets: ["청약", "전세", "월세"].map((k, i) => ({ label: k, data: weeks.map((w) => w[k]), borderColor: S(i + 1), backgroundColor: S(i + 1), borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, pointHoverBorderColor: surface, pointHoverBorderWidth: 2, cubicInterpolationMode: "monotone" })) },
+    options: baseOpts({
+      interaction: { mode: "index", intersect: false },
+      plugins: { ...baseOpts().plugins, legend: { ...baseOpts().plugins.legend, position: "top", align: "end" },
+        tooltip: { ...baseOpts().plugins.tooltip, callbacks: { title: (it) => weeks[it[0].dataIndex].week + " 주" } } },
+      scales: { ...baseOpts().scales, x: { ...baseOpts().scales.x, ticks: { ...baseOpts().scales.x.ticks, maxTicksLimit: 12, autoSkip: true } }, y: { ...baseOpts().scales.y, min: 0, max: 100, ticks: { ...baseOpts().scales.y.ticks, stepSize: 25 } } },
+    }),
+  }));
+  table($("t-trend"), ["월", "주 수", "청약", "전세", "월세"], D.trends.monthly_avg.map((m) => [m.month, m.weeks, fmt1(m["청약"]), fmt1(m["전세"]), fmt1(m["월세"])]), [1, 2, 3, 4]);
+
+  // ② channels
+  const ch = [...D.channels].sort((a, b) => b.posts - a.posts);
+  const short = (n) => n.replace("네이버 광고(파워링크·광고 글)", "네이버 광고").replace("네이버 ", "N ").replace("구글 ", "G ");
+  charts.push(mkChart($("c-ch-posts"), {
+    type: "bar",
+    data: { labels: ch.map((c) => short(c.channel)), datasets: [{ label: "게시물 수", data: ch.map((c) => c.posts), backgroundColor: ch.map((c) => (c.avg_likes != null ? S(1) : muted)), ...bar }] },
+    options: baseOpts({ indexAxis: "y", plugins: { ...baseOpts().plugins, legend: { display: false }, tooltip: { ...baseOpts().plugins.tooltip, callbacks: { title: (it) => ch[it[0].dataIndex].channel, label: (it) => ` ${fmt(it.raw)}건` } } },
+      scales: { x: { ...baseOpts().scales.y, beginAtZero: true }, y: { ...baseOpts().scales.x, ticks: { ...baseOpts().scales.x.ticks, autoSkip: false } } } }),
+  }));
+  const soc = ch.filter((c) => c.median_likes != null);
+  charts.push(mkChart($("c-ch-react"), {
+    type: "bar",
+    data: { labels: soc.map((c) => `${c.channel} (${c.posts}건)`), datasets: [
+      { label: "좋아요 중앙값", data: soc.map((c) => c.median_likes), backgroundColor: S(1), borderColor: surface, borderWidth: { right: 2 }, ...bar },
+      { label: "댓글 중앙값", data: soc.map((c) => c.median_comments), backgroundColor: S(2), borderColor: surface, borderWidth: { right: 2 }, ...bar },
+    ] },
+    options: baseOpts({ plugins: { ...baseOpts().plugins, legend: { ...baseOpts().plugins.legend, position: "bottom" },
+      tooltip: { ...baseOpts().plugins.tooltip, callbacks: { afterBody: (it) => { const c = soc[it[0].dataIndex]; return `평균 좋아요 ${fmt1(c.avg_likes)} · 평균 댓글 ${fmt1(c.avg_comments)}`; } } } },
+      scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, beginAtZero: true } } }),
+  }));
+  table($("t-ch"), ["채널", "게시물 수", "평균 좋아요", "중앙값 좋아요", "평균 댓글", "중앙값 댓글"],
+    ch.map((c) => [c.channel, fmt(c.posts), fmt1(c.avg_likes), fmt1(c.median_likes), fmt1(c.avg_comments), fmt1(c.median_comments)]), [1, 2, 3, 4, 5]);
+
+  // ③ hashtags
+  const tags = D.hashtags_top10;
+  charts.push(mkChart($("c-tags"), {
+    type: "bar",
+    data: { labels: tags.map((t) => t.hashtag), datasets: [
+      { label: "수집에 쓴 해시태그", data: tags.map((t) => (t.is_search_tag ? t.posts : null)), backgroundColor: muted, ...bar, grouped: false },
+      { label: "함께 쓰인 해시태그", data: tags.map((t) => (t.is_search_tag ? null : t.posts)), backgroundColor: S(1), ...bar, grouped: false },
+    ] },
+    options: baseOpts({ indexAxis: "y", plugins: { ...baseOpts().plugins, legend: { ...baseOpts().plugins.legend, position: "bottom" }, tooltip: { ...baseOpts().plugins.tooltip, filter: (it) => it.raw != null, callbacks: { label: (it) => ` ${it.raw}건 (${fmt1((100 * it.raw) / D.hashtags_base_social_posts)}%)` } } },
+      scales: { x: { ...baseOpts().scales.y, beginAtZero: true }, y: { ...baseOpts().scales.x, ticks: { ...baseOpts().scales.x.ticks, autoSkip: false, font: { family: "Pretendard Variable", size: 12 } } } } }),
+  }));
+  table($("t-tags"), ["순위", "해시태그", "게시물 수", "구분"], tags.map((t, i) => [i + 1, t.hashtag, t.posts, t.is_search_tag ? "수집에 쓴 해시태그" : "함께 쓰임"]), [0, 2]);
+
+  // ④ concern donut
+  const order = ["청약 자격·가점", "자금·대출", "전세 불안", "시세 전망", "입지·학군", "기타"];
+  const cs = order.map((t) => D.concerns.share.find((s) => s.type === t));
+  const cColors = [S(1), S(2), S(3), S(4), S(5), muted];
+  charts.push(mkChart($("c-concern"), {
+    type: "doughnut",
+    data: { labels: cs.map((c) => `${c.type} ${fmt1(c.share_pct)}%`), datasets: [{ data: cs.map((c) => c.docs), backgroundColor: cColors, borderColor: surface, borderWidth: 2, hoverOffset: 6 }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: "62%",
+      plugins: { legend: { position: "right", labels: baseOpts().plugins.legend.labels }, tooltip: { ...baseOpts().plugins.tooltip, callbacks: { label: (it) => ` ${cs[it.dataIndex].docs}건 · ${fmt1(cs[it.dataIndex].share_pct)}%` } } } },
+    plugins: [{ id: "center", afterDraw(c) { const { ctx, chartArea: a } = c; const x = (a.left + a.right) / 2, y = (a.top + a.bottom) / 2; ctx.save(); ctx.textAlign = "center"; ctx.fillStyle = css("--text-primary"); ctx.font = "700 22px 'Pretendard Variable'"; ctx.fillText(`${D.inputs.text_docs}건`, x, y + 2); ctx.fillStyle = css("--text-secondary"); ctx.font = "12px 'Pretendard Variable'"; ctx.fillText("분류된 글", x, y + 20); ctx.restore(); } }],
+  }));
+  const bg = D.concerns.by_group, bgp = D.concerns.by_group_share_pct;
+  table($("t-concern"), ["유형", "전체", "비중", "소셜", "검색"], cs.map((c) => [c.type, c.docs, fmt1(c.share_pct) + "%", `${bg["소셜"][c.type]} (${fmt1(bgp["소셜"][c.type])}%)`, `${bg["검색"][c.type]} (${fmt1(bgp["검색"][c.type])}%)`]), [1, 2, 3, 4]);
+
+  // ⑤ weekday / timeslot
+  const weekOrder = ["월", "화", "수", "목", "금", "토", "일"];
+  const wd = weekOrder.map((d) => D.time.by_weekday.find((x) => x.weekday === d)).filter(Boolean);
+  const ts = D.time.by_timeslot;
+  const timeChart = (el, rows, labelKey) => mkChart(el, {
+    type: "bar",
+    data: { labels: rows.map((r) => r[labelKey].replace(/ \d.*$/, "")), datasets: [{ label: "반응 중앙값", data: rows.map((r) => r.median_reactions), backgroundColor: rows.map((r) => (r.posts < 10 ? css("--accent-soft") : S(1))), borderColor: rows.map((r) => (r.posts < 10 ? S(1) : S(1))), borderWidth: rows.map((r) => (r.posts < 10 ? 1 : 0)), ...bar }] },
+    options: baseOpts({ plugins: { ...baseOpts().plugins, legend: { display: false }, tooltip: { ...baseOpts().plugins.tooltip, callbacks: { title: (it) => rows[it[0].dataIndex][labelKey], label: (it) => { const r = rows[it.dataIndex]; return [` 중앙값 ${fmt1(r.median_reactions)}`, ` 평균 ${fmt1(r.avg_reactions)}`, ` 게시물 ${r.posts}건${r.posts < 10 ? " (참고용)" : ""}`]; } } } },
+      scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, beginAtZero: true } } }),
+  });
+  charts.push(timeChart($("c-day"), wd, "weekday"));
+  charts.push(timeChart($("c-slot"), ts, "slot"));
+  table($("t-time"), ["구분", "게시물 수", "평균 반응", "중앙값 반응"], [...wd.map((r) => [r.weekday + "요일", r.posts, fmt1(r.avg_reactions), fmt1(r.median_reactions)]), ...ts.map((r) => [r.slot, r.posts, fmt1(r.avg_reactions), fmt1(r.median_reactions)])], [1, 2, 3]);
+
+  // ⑥ source types
+  const types = ["공공", "분양 플랫폼", "언론", "블로그", "카페", "광고", "기타"];
+  const sg = st("구글"), sn = st("네이버");
+  charts.push(mkChart($("c-source"), {
+    type: "bar",
+    data: { labels: types, datasets: [
+      { label: `구글 (${D.source_types["구글"].total}건)`, data: types.map((t) => sg[t].share_pct), backgroundColor: S(1), borderColor: surface, borderWidth: { right: 2 }, ...bar },
+      { label: `네이버 (${D.source_types["네이버"].total}건)`, data: types.map((t) => sn[t].share_pct), backgroundColor: S(3), borderColor: surface, borderWidth: { right: 2 }, ...bar },
+    ] },
+    options: baseOpts({ plugins: { ...baseOpts().plugins, legend: { ...baseOpts().plugins.legend, position: "top", align: "end" }, tooltip: { ...baseOpts().plugins.tooltip, callbacks: { label: (it) => { const src = it.datasetIndex === 0 ? sg : sn; const t = types[it.dataIndex]; return ` ${it.dataset.label.split(" ")[0]} ${fmt1(src[t].share_pct)}% (${src[t].count}건)`; } } } },
+      scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, beginAtZero: true, ticks: { ...baseOpts().scales.y.ticks, callback: (v) => v + "%" } } } }),
+  }));
+  table($("t-source"), ["유형", "구글", "네이버", "전체"], types.map((t) => [t, `${sg[t].count} (${fmt1(sg[t].share_pct)}%)`, `${sn[t].count} (${fmt1(sn[t].share_pct)}%)`, `${st("전체")[t].count} (${fmt1(st("전체")[t].share_pct)}%)`]), [1, 2, 3]);
+
+  // ⑦ comment drivers
+  const rows7 = [
+    { label: "댓글 요청형", v: cb.bait.median_comments, n: cb.bait.posts, grp: "요청" },
+    { label: "그 외", v: cb.others.median_comments, n: cb.others.posts, grp: "요청" },
+    { label: "영상", v: fm.Video.median_comments, n: fm.Video.posts, grp: "형식" },
+    { label: "캐러셀", v: fm.Sidecar.median_comments, n: fm.Sidecar.posts, grp: "형식" },
+    { label: "이미지", v: fm.Image.median_comments, n: fm.Image.posts, grp: "형식" },
+  ];
+  charts.push(mkChart($("c-comment"), {
+    type: "bar",
+    data: { labels: rows7.map((r) => r.label), datasets: [
+      { label: "댓글 요청 여부", data: rows7.map((r) => (r.grp === "요청" ? r.v : null)), backgroundColor: S(2), ...bar, grouped: false },
+      { label: "콘텐츠 형식", data: rows7.map((r) => (r.grp === "형식" ? r.v : null)), backgroundColor: S(1), ...bar, grouped: false },
+    ] },
+    options: baseOpts({ plugins: { ...baseOpts().plugins, legend: { ...baseOpts().plugins.legend, position: "top", align: "end" }, tooltip: { ...baseOpts().plugins.tooltip, filter: (it) => it.raw != null, callbacks: { label: (it) => ` 댓글 중앙값 ${fmt1(it.raw)} · ${rows7[it.dataIndex].n}건` } } },
+      scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, beginAtZero: true } } }),
+  }));
+  table($("t-comment"), ["구분", "게시물 수", "중앙값 좋아요", "중앙값 댓글"], [
+    ["댓글 요청형", cb.bait.posts, fmt1(cb.bait.median_likes), fmt1(cb.bait.median_comments)],
+    ["그 외", cb.others.posts, fmt1(cb.others.median_likes), fmt1(cb.others.median_comments)],
+    ...Object.entries(fm).map(([k, v]) => [{ Video: "영상", Sidecar: "캐러셀", Image: "이미지" }[k] || k, v.posts, fmt1(v.median_likes), fmt1(v.median_comments)]),
+  ], [1, 2, 3]);
+}
+
+function boot() {
+  if (!window.Chart) {
+    render(); // 표는 그대로 채움
+    document.querySelectorAll(".chart-box").forEach((b) => (b.innerHTML = '<p class="note">차트 라이브러리를 불러오지 못했습니다(인터넷 연결 필요). 아래 \'표로 보기\'에서 숫자를 확인하세요.</p>'));
+    document.querySelectorAll("details.tbl").forEach((d) => (d.open = true));
+    return;
+  }
+  Chart.defaults.font.family = "'Pretendard Variable', Pretendard, sans-serif";
+  render();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else boot();
+</script>
+</body>
+</html>

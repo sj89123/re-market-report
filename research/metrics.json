@@ -1,0 +1,2461 @@
+{
+  "generated_at": "2026-12-21T11:17:03.569Z",
+  "inputs": {
+    "social_available": {
+      "instagram": true,
+      "threads": true
+    },
+    "serp_files": [
+      "data/google_분양_모델하우스.json",
+      "data/google_아파트_청약_일정.json",
+      "data/naver_신혼부부_특별공급.json",
+      "data/naver_아파트_분양_정보.json"
+    ],
+    "text_docs": 164,
+    "serp_items": 80
+  },
+  "channels": [
+    {
+      "channel": "인스타그램",
+      "posts": 96,
+      "avg_likes": 796.5,
+      "median_likes": 231,
+      "median_comments": 41,
+      "posts_with_hidden_likes": 10,
+      "avg_comments": 822.8,
+      "files": [
+        "data/instagram.json"
+      ]
+    },
+    {
+      "channel": "네이버 광고(파워링크·광고 글)",
+      "posts": 21,
+      "avg_likes": null,
+      "avg_comments": null,
+      "files": [
+        "data/naver_신혼부부_특별공급.json",
+        "data/naver_아파트_분양_정보.json"
+      ]
+    },
+    {
+      "channel": "네이버 블로그",
+      "posts": 20,
+      "avg_likes": null,
+      "median_likes": null,
+      "median_comments": null,
+      "posts_with_hidden_likes": 20,
+      "avg_comments": null,
+      "files": [
+        "data/naver_신혼부부_특별공급.json",
+        "data/naver_아파트_분양_정보.json"
+      ]
+    },
+    {
+      "channel": "구글 웹검색",
+      "posts": 15,
+      "avg_likes": null,
+      "median_likes": null,
+      "median_comments": null,
+      "posts_with_hidden_likes": 15,
+      "avg_comments": null,
+      "files": [
+        "data/google_분양_모델하우스.json",
+        "data/google_아파트_청약_일정.json"
+      ]
+    },
+    {
+      "channel": "네이버 웹문서",
+      "posts": 9,
+      "avg_likes": null,
+      "median_likes": null,
+      "median_comments": null,
+      "posts_with_hidden_likes": 9,
+      "avg_comments": null,
+      "files": [
+        "data/naver_신혼부부_특별공급.json",
+        "data/naver_아파트_분양_정보.json"
+      ]
+    },
+    {
+      "channel": "네이버 카페",
+      "posts": 5,
+      "avg_likes": null,
+      "median_likes": null,
+      "median_comments": null,
+      "posts_with_hidden_likes": 5,
+      "avg_comments": null,
+      "files": [
+        "data/naver_신혼부부_특별공급.json",
+        "data/naver_아파트_분양_정보.json"
+      ]
+    },
+    {
+      "channel": "구글 연관 질문",
+      "posts": 4,
+      "avg_likes": null,
+      "median_likes": null,
+      "median_comments": null,
+      "posts_with_hidden_likes": 4,
+      "avg_comments": null,
+      "files": [
+        "data/google_아파트_청약_일정.json"
+      ]
+    },
+    {
+      "channel": "네이버 지식iN",
+      "posts": 4,
+      "avg_likes": null,
+      "median_likes": null,
+      "median_comments": null,
+      "posts_with_hidden_likes": 4,
+      "avg_comments": null,
+      "files": [
+        "data/naver_신혼부부_특별공급.json",
+        "data/naver_아파트_분양_정보.json"
+      ]
+    },
+    {
+      "channel": "네이버 뉴스",
+      "posts": 3,
+      "avg_likes": null,
+      "median_likes": null,
+      "median_comments": null,
+      "posts_with_hidden_likes": 3,
+      "avg_comments": null,
+      "files": [
+        "data/naver_신혼부부_특별공급.json"
+      ]
+    },
+    {
+      "channel": "네이버 인플루언서",
+      "posts": 3,
+      "avg_likes": null,
+      "median_likes": null,
+      "median_comments": null,
+      "posts_with_hidden_likes": 3,
+      "avg_comments": null,
+      "files": [
+        "data/naver_신혼부부_특별공급.json"
+      ]
+    },
+    {
+      "channel": "네이버 연관 질문",
+      "posts": 3,
+      "avg_likes": null,
+      "median_likes": null,
+      "median_comments": null,
+      "posts_with_hidden_likes": 3,
+      "avg_comments": null,
+      "files": [
+        "data/naver_아파트_분양_정보.json"
+      ]
+    },
+    {
+      "channel": "스레드",
+      "posts": 2,
+      "avg_likes": 968,
+      "median_likes": 968,
+      "median_comments": 150.5,
+      "posts_with_hidden_likes": 0,
+      "avg_comments": 150.5,
+      "files": [
+        "data/threads.json"
+      ]
+    }
+  ],
+  "keywords": {
+    "basis": "문서 빈도(한 글에 여러 번 나와도 1회)",
+    "top10": [
+      {
+        "keyword": "청약",
+        "docs": 83,
+        "share_pct": 50.6,
+        "is_search_query_term": true
+      },
+      {
+        "keyword": "신혼부부",
+        "docs": 55,
+        "share_pct": 33.5,
+        "is_search_query_term": true
+      },
+      {
+        "keyword": "아파트",
+        "docs": 45,
+        "share_pct": 27.4,
+        "is_search_query_term": true
+      },
+      {
+        "keyword": "내집마련",
+        "docs": 42,
+        "share_pct": 25.6,
+        "is_search_query_term": false
+      },
+      {
+        "keyword": "댓글",
+        "docs": 36,
+        "share_pct": 22,
+        "is_search_query_term": false
+      },
+      {
+        "keyword": "분양",
+        "docs": 32,
+        "share_pct": 19.5,
+        "is_search_query_term": true
+      },
+      {
+        "keyword": "소득",
+        "docs": 31,
+        "share_pct": 18.9,
+        "is_search_query_term": false
+      },
+      {
+        "keyword": "일정",
+        "docs": 30,
+        "share_pct": 18.3,
+        "is_search_query_term": true
+      },
+      {
+        "keyword": "특별공급",
+        "docs": 29,
+        "share_pct": 17.7,
+        "is_search_query_term": true
+      },
+      {
+        "keyword": "기준",
+        "docs": 28,
+        "share_pct": 17.1,
+        "is_search_query_term": false
+      }
+    ],
+    "top10_excluding_query_terms": [
+      {
+        "keyword": "내집마련",
+        "docs": 42,
+        "share_pct": 25.6
+      },
+      {
+        "keyword": "댓글",
+        "docs": 36,
+        "share_pct": 22
+      },
+      {
+        "keyword": "소득",
+        "docs": 31,
+        "share_pct": 18.9
+      },
+      {
+        "keyword": "기준",
+        "docs": 28,
+        "share_pct": 17.1
+      },
+      {
+        "keyword": "부동산",
+        "docs": 28,
+        "share_pct": 17.1
+      },
+      {
+        "keyword": "신청",
+        "docs": 28,
+        "share_pct": 17.1
+      },
+      {
+        "keyword": "서울",
+        "docs": 26,
+        "share_pct": 15.9
+      },
+      {
+        "keyword": "조건",
+        "docs": 24,
+        "share_pct": 14.6
+      },
+      {
+        "keyword": "12월",
+        "docs": 23,
+        "share_pct": 14
+      },
+      {
+        "keyword": "단지",
+        "docs": 23,
+        "share_pct": 14
+      }
+    ],
+    "pairs_top10": [
+      {
+        "pair": "내집마련 + 댓글",
+        "docs": 17
+      },
+      {
+        "pair": "기준 + 소득",
+        "docs": 16
+      },
+      {
+        "pair": "내집마련 + 부동산",
+        "docs": 15
+      },
+      {
+        "pair": "소득 + 자산",
+        "docs": 13
+      },
+      {
+        "pair": "소득 + 신청",
+        "docs": 12
+      },
+      {
+        "pair": "댓글 + 서울",
+        "docs": 11
+      },
+      {
+        "pair": "댓글 + 신청",
+        "docs": 11
+      },
+      {
+        "pair": "무주택 + 소득",
+        "docs": 11
+      },
+      {
+        "pair": "소득 + 자격",
+        "docs": 11
+      },
+      {
+        "pair": "기준 + 단지",
+        "docs": 10
+      }
+    ]
+  },
+  "hashtags_top10": [
+    {
+      "hashtag": "#내집마련",
+      "posts": 37,
+      "is_search_tag": true
+    },
+    {
+      "hashtag": "#청약",
+      "posts": 24,
+      "is_search_tag": true
+    },
+    {
+      "hashtag": "#신혼부부",
+      "posts": 21,
+      "is_search_tag": false
+    },
+    {
+      "hashtag": "#부동산",
+      "posts": 16,
+      "is_search_tag": false
+    },
+    {
+      "hashtag": "#부동산스터디",
+      "posts": 13,
+      "is_search_tag": true
+    },
+    {
+      "hashtag": "#재테크",
+      "posts": 10,
+      "is_search_tag": false
+    },
+    {
+      "hashtag": "#부동산공부",
+      "posts": 7,
+      "is_search_tag": false
+    },
+    {
+      "hashtag": "#청약당첨",
+      "posts": 7,
+      "is_search_tag": false
+    },
+    {
+      "hashtag": "#결혼준비",
+      "posts": 5,
+      "is_search_tag": false
+    },
+    {
+      "hashtag": "#공공임대",
+      "posts": 5,
+      "is_search_tag": false
+    }
+  ],
+  "hashtags_top10_excluding_search_tags": [
+    {
+      "hashtag": "#신혼부부",
+      "posts": 21
+    },
+    {
+      "hashtag": "#부동산",
+      "posts": 16
+    },
+    {
+      "hashtag": "#재테크",
+      "posts": 10
+    },
+    {
+      "hashtag": "#부동산공부",
+      "posts": 7
+    },
+    {
+      "hashtag": "#청약당첨",
+      "posts": 7
+    },
+    {
+      "hashtag": "#결혼준비",
+      "posts": 5
+    },
+    {
+      "hashtag": "#공공임대",
+      "posts": 5
+    },
+    {
+      "hashtag": "#미리내집",
+      "posts": 5
+    },
+    {
+      "hashtag": "#신혼집",
+      "posts": 5
+    },
+    {
+      "hashtag": "#청약정보",
+      "posts": 5
+    }
+  ],
+  "hashtags_base_social_posts": 98,
+  "concerns": {
+    "rules": [
+      {
+        "type": "자금·대출",
+        "words": [
+          "대출",
+          "금리",
+          "이자",
+          "중도금",
+          "잔금",
+          "계약금",
+          "자금",
+          "분양가",
+          "dsr",
+          "ltv",
+          "디딤돌",
+          "보금자리",
+          "목돈",
+          "비용",
+          "적금",
+          "세금",
+          "취득세"
+        ]
+      },
+      {
+        "type": "청약 자격·가점",
+        "words": [
+          "자격",
+          "가점",
+          "특별공급",
+          "생애최초",
+          "다자녀",
+          "신생아",
+          "무주택",
+          "청약통장",
+          "통장",
+          "1순위",
+          "2순위",
+          "순위",
+          "소득",
+          "소득기준",
+          "당첨",
+          "경쟁률",
+          "부적격",
+          "추첨",
+          "혼인신고",
+          "혼인",
+          "줍줍",
+          "무순위",
+          "조건"
+        ]
+      },
+      {
+        "type": "입지·학군",
+        "words": [
+          "입지",
+          "학군",
+          "역세권",
+          "교통",
+          "출퇴근",
+          "gtx",
+          "초품아",
+          "학교",
+          "생활권",
+          "인프라",
+          "호수공원",
+          "숲세권",
+          "직주근접",
+          "삼성전자",
+          "산업단지",
+          "개발"
+        ]
+      },
+      {
+        "type": "전세 불안",
+        "words": [
+          "전세",
+          "전세사기",
+          "깡통",
+          "보증보험",
+          "역전세",
+          "전셋값",
+          "전셋집",
+          "월세",
+          "임대",
+          "장기안심",
+          "장기전세",
+          "보증금",
+          "안심주택",
+          "행복주택",
+          "영구임대"
+        ]
+      },
+      {
+        "type": "시세 전망",
+        "words": [
+          "시세",
+          "집값",
+          "전망",
+          "상승",
+          "하락",
+          "오르는",
+          "오르",
+          "안전마진",
+          "프리미엄",
+          "미분양",
+          "매매가",
+          "실거래",
+          "상한제",
+          "분양가상한제",
+          "투자"
+        ]
+      }
+    ],
+    "share": [
+      {
+        "type": "자금·대출",
+        "docs": 19,
+        "share_pct": 11.6
+      },
+      {
+        "type": "청약 자격·가점",
+        "docs": 71,
+        "share_pct": 43.3
+      },
+      {
+        "type": "입지·학군",
+        "docs": 5,
+        "share_pct": 3
+      },
+      {
+        "type": "전세 불안",
+        "docs": 17,
+        "share_pct": 10.4
+      },
+      {
+        "type": "시세 전망",
+        "docs": 16,
+        "share_pct": 9.8
+      },
+      {
+        "type": "기타",
+        "docs": 36,
+        "share_pct": 22
+      }
+    ],
+    "by_group": {
+      "소셜": {
+        "자금·대출": 15,
+        "청약 자격·가점": 41,
+        "입지·학군": 2,
+        "전세 불안": 11,
+        "시세 전망": 12,
+        "기타": 17
+      },
+      "검색": {
+        "자금·대출": 4,
+        "청약 자격·가점": 30,
+        "입지·학군": 3,
+        "전세 불안": 6,
+        "시세 전망": 4,
+        "기타": 19
+      }
+    },
+    "by_group_share_pct": {
+      "소셜": {
+        "자금·대출": 15.3,
+        "청약 자격·가점": 41.8,
+        "입지·학군": 2,
+        "전세 불안": 11.2,
+        "시세 전망": 12.2,
+        "기타": 17.3
+      },
+      "검색": {
+        "자금·대출": 6.1,
+        "청약 자격·가점": 45.5,
+        "입지·학군": 4.5,
+        "전세 불안": 9.1,
+        "시세 전망": 6.1,
+        "기타": 28.8
+      }
+    },
+    "examples": {
+      "자금·대출": [
+        "결혼 전으로 돌아간다면 절대 안 할 두 가지.\n\n결혼식은 지금 생각해도 정말 만족스러워요. 특히 오랫동안 로",
+        "📣 자료는 프로필 링크에서 바로 확인해주세요! 현재 자동 DM 오류로 댓글 남겨주신 분들께 자료가 정상적으",
+        "🦖 부동산 세금, 이름 다 외우려고 했어? ’언제‘ 내는지 4칸만 외우면 끝!\n\n집 살 때, 계약서 쓸 때"
+      ],
+      "청약 자격·가점": [
+        "🏠 서울시 미리내집 823세대 역대 최대 모집\n\n마곡·방배·성수·마포 등 서울 전역\n87개 단지에서 신혼부",
+        "📢 제9차 미리내집 공고 떴어요!\n역대 최대 823가구 🔥\n\n신혼부부·예비신혼부부라면 꼭 저장해 두세요.",
+        "🏠 서울 신혼부부 주목! 반포자이부터 마곡까지, 미리내집 823가구 모집!\n\n서울에서 주변 전세 시세의 8"
+      ],
+      "입지·학군": [
+        "🔥 2027 무료 부동산 레벨업 스터디, 딱 100명 더 모집합니다. (-12/24)\n\n📍 지원서는 프로",
+        "서울 1000세대 대단지 + 역세권인데 6억대라고?🫨\n\n.\n\n서울에 6억대 아파트가 아직 있어요 👀!\n-",
+        "분양알리미 — 신규 분양 정보의 모든 것 전국 신규 분양 정보, 청약 일정, 입지분석, 시세분석을 한 곳에서"
+      ],
+      "전세 불안": [
+        "📌신혼부부 전세금 지원받는 법!\n\n신혼집 전세 알아보다 보면 \n보증금만 억 단위라 \n대출 계산하다 한숨부터",
+        "🔖 저장 + ✅ 공유 필수! 짝꿍한테 보내서 마감 전에 같이 신청하세요\n🏠 LH가 사둔 신혼집 236가구",
+        "📢 마곡에 장기전세 240세대가 나와요\n\n이번 SH 공급예정 6개 단지 중 물량이 제일 많은 곳이에요.\nS"
+      ],
+      "시세 전망": [
+        "투자 경험담 집중!!\n6개월의 고민, 그리고 첫 집\n#따부스 #송년회 #내집마련 #부동산스터디 #오프라인모임",
+        "마지막 기회가 될 수도 있는 초보를 위한 부동산 공부 📚\n\n부동산·재개발·경매, 어디서부터 시작할지 막막하",
+        "12년차 공인중개사의 솔직한 이야기\n\n매물홍보ㆍ협업문의 \n💌[이메일] \n\n#구미부동산 #구미아파트\n#구미분"
+      ],
+      "기타": [
+        "아무 생각 없이 올린 릴스에서 정말 많은 분들이 \n청약 관련 꿀팁을 물어봐주시더라구요!!🥺♡ \n\n저희도 보",
+        "3040대에 자산 불리지 못하면 벌어지는 일 🔥\n\n#부투스쿨 #부동산 #부동산재테크 #부자 #부자되는법",
+        "사실 제가 하는 이야기들은 제가 20대에 \n누군가에게 들었으면 좋았을 법한 얘기들이에요🌷\n\n그때는 저도 부"
+      ]
+    },
+    "representative": {
+      "자금·대출": [
+        {
+          "channel": "인스타그램",
+          "likes": 3456,
+          "excerpt": "현금 5천, 연봉 5천 직장인의 최대 예산은?"
+        },
+        {
+          "channel": "인스타그램",
+          "likes": 3392,
+          "excerpt": "급매 잡는 전화법 \"거기 급매 있어요?\" 이렇게 물어보면 소장님은 진짜 좋은 집 절대 안 보여줍니다 통화 딱 1분이면 '그냥…"
+        },
+        {
+          "channel": "인스타그램",
+          "likes": 775,
+          "excerpt": "신혼부부의 내 집 마련기 EP.2 4억 6천만 원 아파트를 매수하려면 실제로 얼마가 필요할까요?"
+        }
+      ],
+      "청약 자격·가점": [
+        {
+          "channel": "인스타그램",
+          "likes": 4911,
+          "excerpt": "(저장 & 공유) 용산 한강뷰 청년주택 꼭 신청하세요 소득·자산 조건 없는 일반공급이 507세대나 나와요 핵심 3줄 - 대상:…"
+        },
+        {
+          "channel": "인스타그램",
+          "likes": 4620,
+          "excerpt": "혼인신고, 먼저 하면 어쩌면 손해일 수도 있습니다!"
+        },
+        {
+          "channel": "인스타그램",
+          "likes": 4291,
+          "excerpt": "서울+한강뷰+9억 이하 아파트는 모두가 원하는 조건이겠죠?"
+        }
+      ],
+      "입지·학군": [
+        {
+          "channel": "인스타그램",
+          "likes": 261,
+          "excerpt": "서울 1000세대 대단지 + 역세권인데 6억대라고?"
+        },
+        {
+          "channel": "인스타그램",
+          "likes": 40,
+          "excerpt": "2027 무료 부동산 레벨업 스터디, 딱 100명 더 모집합니다."
+        }
+      ],
+      "전세 불안": [
+        {
+          "channel": "인스타그램",
+          "likes": 1953,
+          "excerpt": "<저장/공유> 청년이라면 꼭 알아둬야 할 사이트들 싹 모아왔어요!"
+        },
+        {
+          "channel": "인스타그램",
+          "likes": 901,
+          "excerpt": "내년 1월부터 아파트 집주인 재산세 보유세 폭탄 · 2027.1 시행 \"모든 집주인 보유세 증가 · 공정가액 60→70% 상향…"
+        },
+        {
+          "channel": "인스타그램",
+          "likes": 283,
+          "excerpt": "2026년 12월 3주차 LH 주간 청약 일정 이번 주는 매입임대 4건, 영구임대 2건, 행복주택 1건, 국민임대 1건의 주간…"
+        }
+      ],
+      "시세 전망": [
+        {
+          "channel": "인스타그램",
+          "likes": 4127,
+          "excerpt": "땅은 1개 더 있었는데, 팔아서 수익화함 아파트 같은 주거용은 투자금이 부담이지만 땅은 몇 십만 원짜리부터 엄청 다양하게 있어…"
+        },
+        {
+          "channel": "인스타그램",
+          "likes": 2009,
+          "excerpt": "(저장,공유ㄱㄱ)2년 전만 해도 저는 월 300 받는 평범한 직장인이었어요."
+        },
+        {
+          "channel": "인스타그램",
+          "likes": 1955,
+          "excerpt": "12년차 공인중개사의 솔직한 이야기 매물홍보ㆍ협업문의"
+        }
+      ],
+      "기타": [
+        {
+          "channel": "인스타그램",
+          "likes": 3698,
+          "excerpt": "청약 포기?…. 1층 장점 마구 알려주세요"
+        },
+        {
+          "channel": "인스타그램",
+          "likes": 1574,
+          "excerpt": "실거주 한채는 그냥 기회될때 사자.."
+        },
+        {
+          "channel": "인스타그램",
+          "likes": 1389,
+          "excerpt": "결혼 전으로 돌아가도 이 10개는 똑같이 하려구요!"
+        }
+      ]
+    }
+  },
+  "social_overall": {
+    "posts": 98,
+    "posts_with_likes": 88,
+    "avg_reactions": 1533.5,
+    "median_reactions": 548,
+    "first_post": "2024-04-15T09:12:00.000Z",
+    "last_post": "2026-12-21T08:51:03.000Z"
+  },
+  "top_posts": [
+    {
+      "channel": "인스타그램",
+      "likes": 4911,
+      "comments": 15336,
+      "text_head": "(저장 & 공유) 📌 용산 한강뷰 청년주택 꼭 신청하세요 🏠 소득·자산 조건 없는 일반공급이 507세대나 나와요 📌 핵심 3줄 - 대상: ",
+      "concern": "청약 자격·가점",
+      "file": "data/instagram.json"
+    },
+    {
+      "channel": "인스타그램",
+      "likes": 4620,
+      "comments": 61,
+      "text_head": "💍 혼인신고, 먼저 하면 어쩌면 손해일 수도 있습니다! 무조건 빨리 하는 것보다 상황에 따라 시기를 조절하는 것이 더 유리할 수 있어요 혼인신",
+      "concern": "청약 자격·가점",
+      "file": "data/instagram.json"
+    },
+    {
+      "channel": "인스타그램",
+      "likes": 4291,
+      "comments": 157,
+      "text_head": "서울+한강뷰+9억 이하 아파트는 모두가 원하는 조건이겠죠?😊 1. 송파구 동아한가람(782세대) 2. 송파구 한강극동(895세대) 3. 광진구",
+      "concern": "청약 자격·가점",
+      "file": "data/instagram.json"
+    },
+    {
+      "channel": "인스타그램",
+      "likes": 4127,
+      "comments": 155,
+      "text_head": "🌈땅은 1개 더 있었는데, 팔아서 수익화함💎 아파트 같은 주거용은 투자금이 부담이지만 땅은 몇 십만 원짜리부터 엄청 다양하게 있어요. 언니가",
+      "concern": "시세 전망",
+      "file": "data/instagram.json"
+    },
+    {
+      "channel": "인스타그램",
+      "likes": 3698,
+      "comments": 506,
+      "text_head": "청약 포기?….😶‍🌫️ 1층 장점 마구 알려주세요",
+      "concern": "기타",
+      "file": "data/instagram.json"
+    }
+  ],
+  "comment_bait": {
+    "rule": "/댓글[^.!?\\n]{0,60}(남겨|달아|링크|보내|dm|디엠|드릴|드려|드립|자료|공유)|(링크|자료|dm|디엠)[^.!?\\n]{0,40}댓글/i",
+    "bait": {
+      "posts": 29,
+      "median_likes": 337,
+      "median_comments": 569,
+      "avg_comments": 2006.8,
+      "comments_per_like_median": 1.576
+    },
+    "others": {
+      "posts": 69,
+      "median_likes": 186,
+      "median_comments": 28,
+      "avg_comments": 305.7,
+      "comments_per_like_median": 0.083
+    }
+  },
+  "instagram_formats": {
+    "Image": {
+      "posts": 8,
+      "median_likes": 119,
+      "median_comments": 3.5
+    },
+    "Sidecar": {
+      "posts": 28,
+      "median_likes": 140,
+      "median_comments": 21.5
+    },
+    "Video": {
+      "posts": 60,
+      "median_likes": 530,
+      "median_comments": 87
+    }
+  },
+  "time": {
+    "by_weekday": [
+      {
+        "weekday": "일",
+        "posts": 20,
+        "avg_reactions": 946.3,
+        "median_reactions": 181.5
+      },
+      {
+        "weekday": "월",
+        "posts": 18,
+        "avg_reactions": 1807.1,
+        "median_reactions": 479.5
+      },
+      {
+        "weekday": "화",
+        "posts": 14,
+        "avg_reactions": 814.7,
+        "median_reactions": 600
+      },
+      {
+        "weekday": "수",
+        "posts": 7,
+        "avg_reactions": 1081.1,
+        "median_reactions": 149
+      },
+      {
+        "weekday": "목",
+        "posts": 16,
+        "avg_reactions": 2744.8,
+        "median_reactions": 727.5
+      },
+      {
+        "weekday": "금",
+        "posts": 9,
+        "avg_reactions": 1151.1,
+        "median_reactions": 811
+      },
+      {
+        "weekday": "토",
+        "posts": 4,
+        "avg_reactions": 2561.3,
+        "median_reactions": 2245.5
+      }
+    ],
+    "by_timeslot": [
+      {
+        "slot": "새벽 0-6시",
+        "posts": 2,
+        "avg_reactions": 994,
+        "median_reactions": 994
+      },
+      {
+        "slot": "오전 6-12시",
+        "posts": 19,
+        "avg_reactions": 1385.7,
+        "median_reactions": 599
+      },
+      {
+        "slot": "오후 12-18시",
+        "posts": 25,
+        "avg_reactions": 2008.7,
+        "median_reactions": 811
+      },
+      {
+        "slot": "저녁 18-24시",
+        "posts": 42,
+        "avg_reactions": 1343.2,
+        "median_reactions": 391.5
+      }
+    ]
+  },
+  "source_types": {
+    "구글": {
+      "total": 15,
+      "types": [
+        {
+          "type": "공공",
+          "count": 2,
+          "share_pct": 13.3
+        },
+        {
+          "type": "분양 플랫폼",
+          "count": 10,
+          "share_pct": 66.7
+        },
+        {
+          "type": "언론",
+          "count": 0,
+          "share_pct": 0
+        },
+        {
+          "type": "블로그",
+          "count": 1,
+          "share_pct": 6.7
+        },
+        {
+          "type": "카페",
+          "count": 0,
+          "share_pct": 0
+        },
+        {
+          "type": "광고",
+          "count": 0,
+          "share_pct": 0
+        },
+        {
+          "type": "기타",
+          "count": 2,
+          "share_pct": 13.3
+        }
+      ]
+    },
+    "네이버": {
+      "total": 65,
+      "types": [
+        {
+          "type": "공공",
+          "count": 16,
+          "share_pct": 24.6
+        },
+        {
+          "type": "분양 플랫폼",
+          "count": 5,
+          "share_pct": 7.7
+        },
+        {
+          "type": "언론",
+          "count": 3,
+          "share_pct": 4.6
+        },
+        {
+          "type": "블로그",
+          "count": 14,
+          "share_pct": 21.5
+        },
+        {
+          "type": "카페",
+          "count": 5,
+          "share_pct": 7.7
+        },
+        {
+          "type": "광고",
+          "count": 21,
+          "share_pct": 32.3
+        },
+        {
+          "type": "기타",
+          "count": 1,
+          "share_pct": 1.5
+        }
+      ]
+    },
+    "전체": {
+      "total": 80,
+      "types": [
+        {
+          "type": "공공",
+          "count": 18,
+          "share_pct": 22.5
+        },
+        {
+          "type": "분양 플랫폼",
+          "count": 15,
+          "share_pct": 18.8
+        },
+        {
+          "type": "언론",
+          "count": 3,
+          "share_pct": 3.8
+        },
+        {
+          "type": "블로그",
+          "count": 15,
+          "share_pct": 18.8
+        },
+        {
+          "type": "카페",
+          "count": 5,
+          "share_pct": 6.3
+        },
+        {
+          "type": "광고",
+          "count": 21,
+          "share_pct": 26.3
+        },
+        {
+          "type": "기타",
+          "count": 3,
+          "share_pct": 3.8
+        }
+      ]
+    }
+  },
+  "source_types_by_file": {
+    "data/google_분양_모델하우스.json": {
+      "total": 7,
+      "types": [
+        {
+          "type": "공공",
+          "count": 1,
+          "share_pct": 14.3
+        },
+        {
+          "type": "분양 플랫폼",
+          "count": 3,
+          "share_pct": 42.9
+        },
+        {
+          "type": "언론",
+          "count": 0,
+          "share_pct": 0
+        },
+        {
+          "type": "블로그",
+          "count": 1,
+          "share_pct": 14.3
+        },
+        {
+          "type": "카페",
+          "count": 0,
+          "share_pct": 0
+        },
+        {
+          "type": "광고",
+          "count": 0,
+          "share_pct": 0
+        },
+        {
+          "type": "기타",
+          "count": 2,
+          "share_pct": 28.6
+        }
+      ]
+    },
+    "data/google_아파트_청약_일정.json": {
+      "total": 8,
+      "types": [
+        {
+          "type": "공공",
+          "count": 1,
+          "share_pct": 12.5
+        },
+        {
+          "type": "분양 플랫폼",
+          "count": 7,
+          "share_pct": 87.5
+        },
+        {
+          "type": "언론",
+          "count": 0,
+          "share_pct": 0
+        },
+        {
+          "type": "블로그",
+          "count": 0,
+          "share_pct": 0
+        },
+        {
+          "type": "카페",
+          "count": 0,
+          "share_pct": 0
+        },
+        {
+          "type": "광고",
+          "count": 0,
+          "share_pct": 0
+        },
+        {
+          "type": "기타",
+          "count": 0,
+          "share_pct": 0
+        }
+      ]
+    },
+    "data/naver_신혼부부_특별공급.json": {
+      "total": 38,
+      "types": [
+        {
+          "type": "공공",
+          "count": 15,
+          "share_pct": 39.5
+        },
+        {
+          "type": "분양 플랫폼",
+          "count": 0,
+          "share_pct": 0
+        },
+        {
+          "type": "언론",
+          "count": 3,
+          "share_pct": 7.9
+        },
+        {
+          "type": "블로그",
+          "count": 9,
+          "share_pct": 23.7
+        },
+        {
+          "type": "카페",
+          "count": 3,
+          "share_pct": 7.9
+        },
+        {
+          "type": "광고",
+          "count": 8,
+          "share_pct": 21.1
+        },
+        {
+          "type": "기타",
+          "count": 0,
+          "share_pct": 0
+        }
+      ]
+    },
+    "data/naver_아파트_분양_정보.json": {
+      "total": 27,
+      "types": [
+        {
+          "type": "공공",
+          "count": 1,
+          "share_pct": 3.7
+        },
+        {
+          "type": "분양 플랫폼",
+          "count": 5,
+          "share_pct": 18.5
+        },
+        {
+          "type": "언론",
+          "count": 0,
+          "share_pct": 0
+        },
+        {
+          "type": "블로그",
+          "count": 5,
+          "share_pct": 18.5
+        },
+        {
+          "type": "카페",
+          "count": 2,
+          "share_pct": 7.4
+        },
+        {
+          "type": "광고",
+          "count": 13,
+          "share_pct": 48.1
+        },
+        {
+          "type": "기타",
+          "count": 1,
+          "share_pct": 3.7
+        }
+      ]
+    }
+  },
+  "ads": {
+    "total": 21,
+    "unique_advertisers": 15,
+    "by_advertiser": [
+      {
+        "source": "에르노플레이스위례",
+        "count": 5,
+        "share_pct": 23.8
+      },
+      {
+        "source": "고창데시앙",
+        "count": 2,
+        "share_pct": 9.5
+      },
+      {
+        "source": "대전도안라온프라이빗",
+        "count": 2,
+        "share_pct": 9.5
+      },
+      {
+        "source": "서울장기전세상담센터",
+        "count": 1,
+        "share_pct": 4.8
+      },
+      {
+        "source": "금탑부동산블로그",
+        "count": 1,
+        "share_pct": 4.8
+      },
+      {
+        "source": "분양히어로",
+        "count": 1,
+        "share_pct": 4.8
+      },
+      {
+        "source": "진향분양홍보관",
+        "count": 1,
+        "share_pct": 4.8
+      },
+      {
+        "source": "덕성공인중개사사무소",
+        "count": 1,
+        "share_pct": 4.8
+      },
+      {
+        "source": "매일11시",
+        "count": 1,
+        "share_pct": 4.8
+      },
+      {
+        "source": "문형균의 부동산 분양정보(주)",
+        "count": 1,
+        "share_pct": 4.8
+      },
+      {
+        "source": "이룸",
+        "count": 1,
+        "share_pct": 4.8
+      },
+      {
+        "source": "오피114",
+        "count": 1,
+        "share_pct": 4.8
+      },
+      {
+        "source": "스마트시티엘수자인",
+        "count": 1,
+        "share_pct": 4.8
+      },
+      {
+        "source": "아정당",
+        "count": 1,
+        "share_pct": 4.8
+      },
+      {
+        "source": "더샵트리센트",
+        "count": 1,
+        "share_pct": 4.8
+      }
+    ],
+    "in_both_queries": [
+      "고창데시앙",
+      "대전도안라온프라이빗"
+    ]
+  },
+  "source_detail": [
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "기타",
+      "host": "toss.im",
+      "source": "toss.im",
+      "title": "모델하우스 볼 줄 아는 사람은 6가지를 따진다 - 토스",
+      "file": "data/google_분양_모델하우스.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "블로그",
+      "host": "m.blog.naver.com",
+      "source": "블로그",
+      "title": "모델하우스 방문 시 체크해야할 중요사항 정리 - 네이버 블로그",
+      "file": "data/google_분양_모델하우스.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "기타",
+      "host": "namu.wiki",
+      "source": "나무위키",
+      "title": "모델하우스",
+      "file": "data/google_분양_모델하우스.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "분양 플랫폼",
+      "host": "xn--jk1buj37py5cpsf0nd33gsrc139c.com",
+      "source": "모델하우스분양상담.com",
+      "title": "모델하우스분양상담",
+      "file": "data/google_분양_모델하우스.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "분양 플랫폼",
+      "host": "xn--ob0bq8iikm1vbwk2jak2u6sbhzj7x3au3biwel6d.com",
+      "source": "모델하우스공식대표홈페이지.com",
+      "title": "모델하우스 공식 대표홈페이지",
+      "file": "data/google_분양_모델하우스.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "분양 플랫폼",
+      "host": "r114.com",
+      "source": "부동산114",
+      "title": "모델하우스",
+      "file": "data/google_분양_모델하우스.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "공공",
+      "host": "acrc.go.kr",
+      "source": "acrc.go.kr",
+      "title": "분양승인 전에는 모델하우스 공개 안된다 | 보도자료",
+      "file": "data/google_분양_모델하우스.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "분양 플랫폼",
+      "host": "reby24.com",
+      "source": "분양24",
+      "title": "청약캘린더",
+      "file": "data/google_아파트_청약_일정.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "공공",
+      "host": "apply.lh.or.kr",
+      "source": "LH청약플러스",
+      "title": "알려드려요 - 청약캘린더",
+      "file": "data/google_아파트_청약_일정.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "분양 플랫폼",
+      "host": "hogangnono.com",
+      "source": "호갱노노",
+      "title": "서울의 분양 정보 | 아파트는 호갱노노",
+      "file": "data/google_아파트_청약_일정.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "분양 플랫폼",
+      "host": "bunyangi.com",
+      "source": "분양알리미",
+      "title": "청약 캘린더",
+      "file": "data/google_아파트_청약_일정.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "분양 플랫폼",
+      "host": "realty.daangn.com",
+      "source": "당근부동산",
+      "title": "전국 아파트 청약 일정·분양 정보 (2026)",
+      "file": "data/google_아파트_청약_일정.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "분양 플랫폼",
+      "host": "bunyangi.com",
+      "source": "분양알리미",
+      "title": "분양알리미 — 신규 분양 정보의 모든 것",
+      "file": "data/google_아파트_청약_일정.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "분양 플랫폼",
+      "host": "homedubu.com",
+      "source": "홈두부",
+      "title": "2026 청약 한눈에 | 경쟁률·청약일정·줍줍 총정리 (12/21)",
+      "file": "data/google_아파트_청약_일정.json"
+    },
+    {
+      "engine": "구글",
+      "section": "organic",
+      "type": "분양 플랫폼",
+      "host": "asil.kr",
+      "source": "아실",
+      "title": "1순위 청약 곧 시작할 단지",
+      "file": "data/google_아파트_청약_일정.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "web",
+      "type": "공공",
+      "host": "nhuf.molit.go.kr",
+      "source": "주택도시기금",
+      "title": "신혼부부 < 특별공급제도 < 청약가이드 < 청약/채권",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "web",
+      "type": "공공",
+      "host": "myhome.go.kr",
+      "source": "마이홈포털",
+      "title": "신혼부부 특별공급",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "web",
+      "type": "공공",
+      "host": "apply.lh.or.kr",
+      "source": "LH청약플러스",
+      "title": "분양가이드 - LH청약플러스",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "공공",
+      "host": "blog.naver.com",
+      "source": "한국토지주택공사",
+      "title": "[LH컷만화] EP.9 신혼부부&생애최초 특별공급 편",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "공공",
+      "host": "blog.naver.com",
+      "source": "청년정책사용설명서",
+      "title": "결혼 혜택 확대! 신혼부부 전세대출·특별공급·청약, 혼인신고 전 꼭 확인하세요",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "카페",
+      "host": "cafe.naver.com",
+      "source": "내집장만 아카데미[부동산,분양,신혼부부,아파트,청약,장기전세]",
+      "title": "생애최초 특별공급 자격 5가지와, 실제로 탈락이 갈리는 지점 정리",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "카페",
+      "host": "cafe.naver.com",
+      "source": "메이크마이웨딩 MMW (멕마웨) - 결혼준비 웨딩 /신혼 /육아카페",
+      "title": "[정보공유] 신혼부부 특별공급, 청약홈에서 뭐부터 봐야 할까요? 제가 보는 순서 정리",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "카페",
+      "host": "cafe.naver.com",
+      "source": "복지 아는게 힘",
+      "title": "신혼부부 다자녀 청약 특별공급",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "블로그",
+      "host": "blog.naver.com",
+      "source": "Alrena",
+      "title": "미리내집 vs 신혼부부 특별공급, 조건·소득기준·대출 한눈에 비교! (예비신혼부부 필독)",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "블로그",
+      "host": "blog.naver.com",
+      "source": "깐따의 재테크",
+      "title": "\"청약 특별공급 종류\" 신혼부부 생애최초 다자녀 자격 차이 총정리",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "공공",
+      "host": "blog.naver.com",
+      "source": "오산시 블로그",
+      "title": "결혼 친화적 청약 제도 | 민영주택 신생아 특별공급·청년미래적금 가입 소득기준 완화 등",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "블로그",
+      "host": "blog.naver.com",
+      "source": "달스의 투자학개론",
+      "title": "신혼부부 특별공급 신청 조건은? 청약 자격부터 소득 기준·당첨 순위까지 총정리",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "블로그",
+      "host": "blog.naver.com",
+      "source": "오늘도 행복한 한걸음!",
+      "title": "신혼부부특별공급 vs 생애최초특별공급 청약 조건 뭐가 더 유리할까? 비교해 보니",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "블로그",
+      "host": "blog.naver.com",
+      "source": "오쿤의 투자노트",
+      "title": "\"자녀 2명이면 어디에 넣을까?\" 주택청약 특별공급 신생아특공과 다자녀 기준",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "블로그",
+      "host": "blog.naver.com",
+      "source": "엄마의 공부",
+      "title": "장기안심주택 보증금 7000만원 신청기간 청년 중장년 신혼부부 조건",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "공공",
+      "host": "blog.naver.com",
+      "source": "한국부동산원 공식 블로그",
+      "title": "신혼부부 기간 7년 내 꼭 챙겨야 할 지원 제도",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "공공",
+      "host": "blog.naver.com",
+      "source": "서울특별시 공식블로그",
+      "title": "서울시 '2026년 제2차 보증금지원형 장기안심주택' 7,000호 모집! 최대 7,000만",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "공공",
+      "host": "blog.naver.com",
+      "source": "서울시 120다산콜재단 공식 블로그",
+      "title": "중장년·예비부부까지! 장기안심주택 7,000호 모집",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "공공",
+      "host": "blog.naver.com",
+      "source": "서울주택도시개발공사",
+      "title": "집은 내가 고르고 보증금은 서울시가 보탭니다! 2026년 2차 장기안심주택 모집",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "공공",
+      "host": "blog.naver.com",
+      "source": "서울시 청년안심주택 공식 블로그",
+      "title": "청년안심주택 모집공고, 이것만 알면 읽힌다! 청약 전 꼭 알아야 할 핵심 정리",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "공공",
+      "host": "blog.naver.com",
+      "source": "국무조정실 규제합리화",
+      "title": "아이가 태어났다면 주목! 청약 기회가 넓어집니다! ㅣ규제네.zip",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "공공",
+      "host": "kin.naver.com",
+      "source": "국민신문고",
+      "title": "장애인 영구임대",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "공공",
+      "host": "kin.naver.com",
+      "source": "국민신문고",
+      "title": "강원형 공공주택이 궁금합니다.",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "공공",
+      "host": "kin.naver.com",
+      "source": "국민신문고",
+      "title": "함양군 행복주택 입주자격은 어떻게되나요?",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "news",
+      "type": "언론",
+      "host": "hani.co.kr",
+      "source": "한겨레",
+      "title": "신혼부부 수 10년 만에 첫 반등…‘고소득·유주택’ 뚜렷",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "news",
+      "type": "언론",
+      "host": "wikitree.co.kr",
+      "source": "위키트리",
+      "title": "신축 아파트 특별공급…'e편한세상 센텀 리버루체' 분양가는?",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "news",
+      "type": "언론",
+      "host": "cbci.co.kr",
+      "source": "CBC뉴스",
+      "title": "비수도권 특공 최대 4번까지 열린다…혼전 소형주택 1채씩 가진 부부도...",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "influencer",
+      "type": "블로그",
+      "host": "in.naver.com",
+      "source": "깐따의 재테크 이야기",
+      "title": "\"청약 특별공급 종류\" 신혼부부 생애최초 다자녀 자격 차이 총정리",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "influencer",
+      "type": "블로그",
+      "host": "in.naver.com",
+      "source": "달스경제",
+      "title": "신혼부부 특별공급 신청 조건은? 청약 자격부터 소득 기준·당첨 순위까지 총정리",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "influencer",
+      "type": "블로그",
+      "host": "in.naver.com",
+      "source": "봉자주택",
+      "title": "신혼부부 특별공급 조건 혼인신고 청약 배우자 주택 당첨이력 확인방법",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "고창데시앙",
+      "title": "고창 데시앙",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "서울장기전세상담센터",
+      "title": "저렴한 전세 찾기 힘들죠?",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "금탑부동산블로그",
+      "title": "금곡동전문, 호매실금탑부동산",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "대전도안라온프라이빗",
+      "title": "대전도안 라온프라이빗",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "분양히어로",
+      "title": "분양히어로, 분양회원 3만명",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "진향분양홍보관",
+      "title": "인시그니아 반포 분양홍보관",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "덕성공인중개사사무소",
+      "title": "의왕월암디에트르 완벽상담",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "매일11시",
+      "title": "하루 하나 청약 상식",
+      "file": "data/naver_신혼부부_특별공급.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "web",
+      "type": "공공",
+      "host": "gris.gg.go.kr",
+      "source": "경기부동산포털",
+      "title": "아파트 분양현황 - 경기부동산포털",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "web",
+      "type": "분양 플랫폼",
+      "host": "hogangnono.com",
+      "source": "호갱노노",
+      "title": "전국의 분양 정보",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "web",
+      "type": "분양 플랫폼",
+      "host": "bun-yang.net",
+      "source": "분양넷",
+      "title": "분양넷 | 아파트 분양정보·청약 일정·분양가",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "web",
+      "type": "분양 플랫폼",
+      "host": "kbland.kr",
+      "source": "KB부동산",
+      "title": "청약 바로가기 - KB부동산",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "web",
+      "type": "분양 플랫폼",
+      "host": "ebyw.co.kr",
+      "source": "분양W",
+      "title": "아파트 분양 청약 정보 - 수도권 미분양 아파트 - 분양W",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "web",
+      "type": "분양 플랫폼",
+      "host": "psust.com",
+      "source": "psust.com",
+      "title": "아파트 청약일정 분양정보 - psust.com",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "블로그",
+      "host": "blog.naver.com",
+      "source": "부동산R114",
+      "title": "[12월 첫째 주] 1순위 청약지도 - 고양한신더휴퍼스트원 등 10개 단지 분양 예정 - ",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "문형균의 부동산 분양정보(주)",
+      "title": "수도권 집값 전셋값 다 오르는데, 김포아파트는 왜",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "이룸",
+      "title": "비용 줄이는 아파트분양정보 경주 삼부르네상스더테라스",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "오피114",
+      "title": "서울 경기도 아파트분양 13곳 청약일정 정리",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "블로그",
+      "host": "blog.naver.com",
+      "source": "세상살이 발견노트",
+      "title": "전국 아파트 분양정보, 어디서부터 볼까요? 전국분양 인사이트 이용법",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "블로그",
+      "host": "blog.naver.com",
+      "source": "집요한시선",
+      "title": "집요한시선, 아파트 분양정보를 끝까지 보는 블로그",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "블로그",
+      "host": "blog.naver.com",
+      "source": "집눈｜전국 아파트 분양 · 청약 정보",
+      "title": "집눈 공식 블로그 | 전국 아파트 분양·청약 정보를 한눈에",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "블로그",
+      "host": "blog.naver.com",
+      "source": "미스터 청약용",
+      "title": "연말 아파트 분양 쏟아진다! 성남·평택·양주부터 지방까지 12월 청약 총정리",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "카페",
+      "host": "cafe.naver.com",
+      "source": "행복재테크ㅣ부동산 투자 경매 창업 직장인 스터디 공부 카페",
+      "title": "충남 천안 서북구 아파트 분양정보(더샵 천안라크원 / 성성호수공원 1,290세대 37층 청",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "post",
+      "type": "카페",
+      "host": "cafe.naver.com",
+      "source": "행복재테크ㅣ부동산 투자 경매 창업 직장인 스터디 공부 카페",
+      "title": "인천 미추홀구 아파트 분양정보(시티오씨엘 9단지 오션파크뷰 / 1,949세대 49층 대단지",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "knowledge",
+      "type": "기타",
+      "host": "kin.naver.com",
+      "source": "지식iN",
+      "title": "전국 아파트 분양 정보랑 줍줍 찾을 때 '분양레이더'가 정말 유용한가요?",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "스마트시티엘수자인",
+      "title": "세종스마트시티 엘 수자인",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "에르노플레이스위례",
+      "title": "에르노 플레이스 위례 분양",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "에르노플레이스위례",
+      "title": "대표) 에르노 플레이스 위례",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "에르노플레이스위례",
+      "title": "에르노 플레이스 위례",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "에르노플레이스위례",
+      "title": "대표) 에르노 플레이스 위례",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "대전도안라온프라이빗",
+      "title": "대전도안 라온프라이빗",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "아정당",
+      "title": "부동산도 역시 아정당!",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "더샵트리센트",
+      "title": "더샵 트리센트",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "고창데시앙",
+      "title": "고창 데시앙",
+      "file": "data/naver_아파트_분양_정보.json"
+    },
+    {
+      "engine": "네이버",
+      "section": "ads",
+      "type": "광고",
+      "host": "ader.naver.com",
+      "source": "에르노플레이스위례",
+      "title": "에르노 플레이스 위례",
+      "file": "data/naver_아파트_분양_정보.json"
+    }
+  ],
+  "trends": {
+    "file": "data/google_trends_청약_전세_월세.json",
+    "weeks_total": 53,
+    "excluded_partial_weeks": [
+      "2026년 12월 20일~26일"
+    ],
+    "range": "2025년 12월 21일~27일 ~ 2026년 12월 13일~19일",
+    "weekly": [
+      {
+        "week": "2025년 12월 21일~27일",
+        "청약": 52,
+        "전세": 58,
+        "월세": 43
+      },
+      {
+        "week": "2025년 12월 28일~2026년 1월 3일",
+        "청약": 70,
+        "전세": 63,
+        "월세": 50
+      },
+      {
+        "week": "2026년 1월 4일~10일",
+        "청약": 63,
+        "전세": 86,
+        "월세": 58
+      },
+      {
+        "week": "2026년 1월 11일~17일",
+        "청약": 89,
+        "전세": 75,
+        "월세": 70
+      },
+      {
+        "week": "2026년 1월 18일~24일",
+        "청약": 95,
+        "전세": 76,
+        "월세": 100
+      },
+      {
+        "week": "2026년 1월 25일~31일",
+        "청약": 75,
+        "전세": 70,
+        "월세": 77
+      },
+      {
+        "week": "2026년 2월 1일~7일",
+        "청약": 61,
+        "전세": 84,
+        "월세": 61
+      },
+      {
+        "week": "2026년 2월 8일~14일",
+        "청약": 49,
+        "전세": 77,
+        "월세": 53
+      },
+      {
+        "week": "2026년 2월 15일~21일",
+        "청약": 55,
+        "전세": 60,
+        "월세": 46
+      },
+      {
+        "week": "2026년 2월 22일~28일",
+        "청약": 75,
+        "전세": 85,
+        "월세": 68
+      },
+      {
+        "week": "2026년 3월 1일~7일",
+        "청약": 51,
+        "전세": 74,
+        "월세": 63
+      },
+      {
+        "week": "2026년 3월 8일~14일",
+        "청약": 61,
+        "전세": 77,
+        "월세": 56
+      },
+      {
+        "week": "2026년 3월 15일~21일",
+        "청약": 92,
+        "전세": 70,
+        "월세": 53
+      },
+      {
+        "week": "2026년 3월 22일~28일",
+        "청약": 56,
+        "전세": 69,
+        "월세": 55
+      },
+      {
+        "week": "2026년 3월 29일~4월 4일",
+        "청약": 64,
+        "전세": 64,
+        "월세": 80
+      },
+      {
+        "week": "2026년 4월 5일~11일",
+        "청약": 63,
+        "전세": 59,
+        "월세": 57
+      },
+      {
+        "week": "2026년 4월 12일~18일",
+        "청약": 83,
+        "전세": 59,
+        "월세": 49
+      },
+      {
+        "week": "2026년 4월 19일~25일",
+        "청약": 58,
+        "전세": 61,
+        "월세": 53
+      },
+      {
+        "week": "2026년 4월 26일~5월 2일",
+        "청약": 57,
+        "전세": 64,
+        "월세": 52
+      },
+      {
+        "week": "2026년 5월 3일~9일",
+        "청약": 68,
+        "전세": 69,
+        "월세": 66
+      },
+      {
+        "week": "2026년 5월 10일~16일",
+        "청약": 88,
+        "전세": 72,
+        "월세": 62
+      },
+      {
+        "week": "2026년 5월 17일~23일",
+        "청약": 58,
+        "전세": 57,
+        "월세": 54
+      },
+      {
+        "week": "2026년 5월 24일~30일",
+        "청약": 75,
+        "전세": 80,
+        "월세": 58
+      },
+      {
+        "week": "2026년 5월 31일~6월 6일",
+        "청약": 60,
+        "전세": 74,
+        "월세": 42
+      },
+      {
+        "week": "2026년 6월 7일~13일",
+        "청약": 62,
+        "전세": 73,
+        "월세": 40
+      },
+      {
+        "week": "2026년 6월 14일~20일",
+        "청약": 63,
+        "전세": 61,
+        "월세": 39
+      },
+      {
+        "week": "2026년 6월 21일~27일",
+        "청약": 59,
+        "전세": 56,
+        "월세": 38
+      },
+      {
+        "week": "2026년 6월 28일~7월 4일",
+        "청약": 66,
+        "전세": 61,
+        "월세": 44
+      },
+      {
+        "week": "2026년 7월 5일~11일",
+        "청약": 71,
+        "전세": 68,
+        "월세": 45
+      },
+      {
+        "week": "2026년 7월 12일~18일",
+        "청약": 71,
+        "전세": 50,
+        "월세": 41
+      },
+      {
+        "week": "2026년 7월 19일~25일",
+        "청약": 56,
+        "전세": 56,
+        "월세": 35
+      },
+      {
+        "week": "2026년 7월 26일~8월 1일",
+        "청약": 50,
+        "전세": 49,
+        "월세": 31
+      },
+      {
+        "week": "2026년 8월 2일~8일",
+        "청약": 43,
+        "전세": 45,
+        "월세": 34
+      },
+      {
+        "week": "2026년 8월 9일~15일",
+        "청약": 58,
+        "전세": 53,
+        "월세": 38
+      },
+      {
+        "week": "2026년 8월 16일~22일",
+        "청약": 64,
+        "전세": 52,
+        "월세": 34
+      },
+      {
+        "week": "2026년 8월 23일~29일",
+        "청약": 52,
+        "전세": 53,
+        "월세": 34
+      },
+      {
+        "week": "2026년 8월 30일~9월 5일",
+        "청약": 56,
+        "전세": 57,
+        "월세": 37
+      },
+      {
+        "week": "2026년 9월 6일~12일",
+        "청약": 55,
+        "전세": 51,
+        "월세": 56
+      },
+      {
+        "week": "2026년 9월 13일~19일",
+        "청약": 49,
+        "전세": 50,
+        "월세": 44
+      },
+      {
+        "week": "2026년 9월 20일~26일",
+        "청약": 39,
+        "전세": 33,
+        "월세": 30
+      },
+      {
+        "week": "2026년 9월 27일~10월 3일",
+        "청약": 57,
+        "전세": 47,
+        "월세": 32
+      },
+      {
+        "week": "2026년 10월 4일~10일",
+        "청약": 48,
+        "전세": 50,
+        "월세": 32
+      },
+      {
+        "week": "2026년 10월 11일~17일",
+        "청약": 44,
+        "전세": 49,
+        "월세": 33
+      },
+      {
+        "week": "2026년 10월 18일~24일",
+        "청약": 44,
+        "전세": 40,
+        "월세": 29
+      },
+      {
+        "week": "2026년 10월 25일~31일",
+        "청약": 48,
+        "전세": 39,
+        "월세": 32
+      },
+      {
+        "week": "2026년 11월 1일~7일",
+        "청약": 48,
+        "전세": 35,
+        "월세": 32
+      },
+      {
+        "week": "2026년 11월 8일~14일",
+        "청약": 51,
+        "전세": 38,
+        "월세": 28
+      },
+      {
+        "week": "2026년 11월 15일~21일",
+        "청약": 43,
+        "전세": 34,
+        "월세": 28
+      },
+      {
+        "week": "2026년 11월 22일~28일",
+        "청약": 50,
+        "전세": 34,
+        "월세": 31
+      },
+      {
+        "week": "2026년 11월 29일~12월 5일",
+        "청약": 51,
+        "전세": 39,
+        "월세": 36
+      },
+      {
+        "week": "2026년 12월 6일~12일",
+        "청약": 37,
+        "전세": 37,
+        "월세": 35
+      },
+      {
+        "week": "2026년 12월 13일~19일",
+        "청약": 41,
+        "전세": 41,
+        "월세": 38
+      }
+    ],
+    "monthly_avg": [
+      {
+        "month": "2025-12",
+        "weeks": 2,
+        "청약": 61,
+        "전세": 60.5,
+        "월세": 46.5
+      },
+      {
+        "month": "2026-01",
+        "weeks": 4,
+        "청약": 80.5,
+        "전세": 76.8,
+        "월세": 76.3
+      },
+      {
+        "month": "2026-02",
+        "weeks": 4,
+        "청약": 60,
+        "전세": 76.5,
+        "월세": 57
+      },
+      {
+        "month": "2026-03",
+        "weeks": 5,
+        "청약": 64.8,
+        "전세": 70.8,
+        "월세": 61.4
+      },
+      {
+        "month": "2026-04",
+        "weeks": 4,
+        "청약": 65.3,
+        "전세": 60.8,
+        "월세": 52.8
+      },
+      {
+        "month": "2026-05",
+        "weeks": 5,
+        "청약": 69.8,
+        "전세": 70.4,
+        "월세": 56.4
+      },
+      {
+        "month": "2026-06",
+        "weeks": 4,
+        "청약": 62.5,
+        "전세": 62.8,
+        "월세": 40.3
+      },
+      {
+        "month": "2026-07",
+        "weeks": 4,
+        "청약": 62,
+        "전세": 55.8,
+        "월세": 38
+      },
+      {
+        "month": "2026-08",
+        "weeks": 5,
+        "청약": 54.6,
+        "전세": 52,
+        "월세": 35.4
+      },
+      {
+        "month": "2026-09",
+        "weeks": 4,
+        "청약": 50,
+        "전세": 45.3,
+        "월세": 40.5
+      },
+      {
+        "month": "2026-10",
+        "weeks": 4,
+        "청약": 46,
+        "전세": 44.5,
+        "월세": 31.5
+      },
+      {
+        "month": "2026-11",
+        "weeks": 5,
+        "청약": 48.6,
+        "전세": 36,
+        "월세": 31
+      },
+      {
+        "month": "2026-12",
+        "weeks": 2,
+        "청약": 39,
+        "전세": 39,
+        "월세": 36.5
+      }
+    ],
+    "by_keyword": [
+      {
+        "keyword": "청약",
+        "avg_12m": 59.5,
+        "peak": {
+          "week": "2026년 1월 18일~24일",
+          "value": 95
+        },
+        "min": 37,
+        "last_13w_avg": 46.2,
+        "prev_13w_avg": 57.7,
+        "change_3m_avg_pct": -19.9,
+        "latest_full_week": {
+          "week": "2026년 12월 13일~19일",
+          "value": 41
+        },
+        "week_13_ago": {
+          "week": "2026년 9월 13일~19일",
+          "value": 49
+        },
+        "change_3m_point_pct": -16.3
+      },
+      {
+        "keyword": "전세",
+        "avg_12m": 58.3,
+        "peak": {
+          "week": "2026년 1월 4일~10일",
+          "value": 86
+        },
+        "min": 33,
+        "last_13w_avg": 39.7,
+        "prev_13w_avg": 53.9,
+        "change_3m_avg_pct": -26.4,
+        "latest_full_week": {
+          "week": "2026년 12월 13일~19일",
+          "value": 41
+        },
+        "week_13_ago": {
+          "week": "2026년 9월 13일~19일",
+          "value": 50
+        },
+        "change_3m_point_pct": -18
+      },
+      {
+        "keyword": "월세",
+        "avg_12m": 46.8,
+        "peak": {
+          "week": "2026년 1월 18일~24일",
+          "value": 100
+        },
+        "min": 28,
+        "last_13w_avg": 32,
+        "prev_13w_avg": 39.3,
+        "change_3m_avg_pct": -18.6,
+        "latest_full_week": {
+          "week": "2026년 12월 13일~19일",
+          "value": 38
+        },
+        "week_13_ago": {
+          "week": "2026년 9월 13일~19일",
+          "value": 44
+        },
+        "change_3m_point_pct": -13.6
+      }
+    ]
+  }
+}
